@@ -2,6 +2,8 @@
 
 import React from "react";
 import { SparkleCluster } from "../decorations/Illustrations";
+import { getResponsiveFontSize, resolveFontSizePx } from "@/lib/fontSize";
+import { AlignValue, resolveAlignmentPercent } from "@/lib/alignment";
 
 export type HeadingBlockProps = {
   text?: string;
@@ -17,9 +19,9 @@ export type HeadingBlockProps = {
     | "pillar"
     | "craze"
     | "chunko";
-  size?: "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl";
+  size?: number | string;
   color?: "primary" | "body" | "muted";
-  align?: "center" | "left" | "right";
+  align?: AlignValue;
   uppercase?: boolean;
   tracking?: "tight" | "normal" | "wide" | "widest";
   withSparkles?: boolean;
@@ -39,28 +41,10 @@ const fontStyleClasses: Record<string, string> = {
   chunko: "font-chunko tracking-normal",
 };
 
-const sizeClasses = {
-  sm: "text-sm",
-  base: "text-base sm:text-lg",
-  lg: "text-lg sm:text-xl",
-  xl: "text-xl sm:text-2xl",
-  "2xl": "text-2xl sm:text-3xl",
-  "3xl": "text-3xl sm:text-4xl",
-  "4xl": "text-2xl sm:text-3xl md:text-4xl lg:text-5xl",
-  "5xl": "text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl",
-  "6xl": "text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl",
-};
-
 const colorClasses = {
   primary: "text-[#b3392d]",
   body: "text-[#4a2824]",
   muted: "text-[#b3392d]/75",
-};
-
-const alignClasses = {
-  center: "text-center w-full",
-  left: "text-left w-full",
-  right: "text-right w-full",
 };
 
 const trackingClasses = {
@@ -81,7 +65,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
   text = "Heading",
   as: Tag = "h2",
   fontStyle = "retro",
-  size = "3xl",
+  size = 36,
   color = "primary",
   align = "center",
   uppercase = false,
@@ -89,29 +73,50 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
   withSparkles = false,
   marginBottom = "sm",
 }) => {
-  const headingElement = (
-    <Tag
-      className={`${fontStyleClasses[fontStyle] || fontStyleClasses.retro} ${
-        sizeClasses[size] || sizeClasses["3xl"]
-      } ${colorClasses[color] || colorClasses.primary} ${
-        alignClasses[align] || alignClasses.center
-      } ${trackingClasses[tracking] || trackingClasses.normal} ${
-        uppercase ? "uppercase" : ""
-      } ${mbClasses[marginBottom] || mbClasses.sm} leading-tight whitespace-nowrap`}
-    >
-      {text}
-    </Tag>
-  );
+  const fontSizePx = resolveFontSizePx(size, 36, { sm: 14 });
+  const alignPercent = resolveAlignmentPercent(align, 50);
+  const positionStyle: React.CSSProperties = {
+    left: `${alignPercent}%`,
+    transform: `translateX(-${alignPercent}%)`,
+  };
+
+  const baseHeadingClassName = `${fontStyleClasses[fontStyle] || fontStyleClasses.retro} ${
+    colorClasses[color] || colorClasses.primary
+  } ${trackingClasses[tracking] || trackingClasses.normal} ${
+    uppercase ? "uppercase" : ""
+  } leading-tight whitespace-nowrap`;
 
   if (withSparkles) {
     return (
-      <div className={`flex items-center justify-center gap-2 ${mbClasses[marginBottom] || mbClasses.sm}`}>
-        <SparkleCluster />
-        {React.cloneElement(headingElement, { className: headingElement.props.className.replace(/mb-\d+/, "mb-0") })}
-        <SparkleCluster />
+      <div className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}>
+        <div
+          style={positionStyle}
+          className="relative flex items-center gap-2 w-max"
+        >
+          <SparkleCluster />
+          <Tag
+            style={{ fontSize: getResponsiveFontSize(fontSizePx) }}
+            className={`${baseHeadingClassName} mb-0`}
+          >
+            {text}
+          </Tag>
+          <SparkleCluster />
+        </div>
       </div>
     );
   }
 
-  return headingElement;
+  return (
+    <div className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}>
+      <Tag
+        style={{
+          fontSize: getResponsiveFontSize(fontSizePx),
+          ...positionStyle,
+        }}
+        className={`${baseHeadingClassName} relative w-max mb-0`}
+      >
+        {text}
+      </Tag>
+    </div>
+  );
 };

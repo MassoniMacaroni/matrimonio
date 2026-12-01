@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { buildCalendarLinks } from "@/lib/calendar";
 
 export type AddToCalendarBlockProps = {
   eventName?: string;
@@ -15,29 +16,12 @@ export const AddToCalendarBlock: React.FC<AddToCalendarBlockProps> = ({
   eventLocation = "The Rocks, Sydney NSW, Australia",
   eventDetails = "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
 }) => {
-  // Google Calendar URL generator
-  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-    eventName
-  )}&dates=${eventDate}/${eventDate}&details=${encodeURIComponent(
-    eventDetails
-  )}&location=${encodeURIComponent(eventLocation)}`;
-
-  // iCal / ICS data URI for 1-click download on Apple / Outlook
-  const icsData = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Jules & Jon//Save the Date//EN",
-    "BEGIN:VEVENT",
-    `SUMMARY:${eventName}`,
-    `DESCRIPTION:${eventDetails}`,
-    `LOCATION:${eventLocation}`,
-    `DTSTART;VALUE=DATE:${eventDate}`,
-    `DTEND;VALUE=DATE:${eventDate}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  const icsDownloadUrl = `data:text/calendar;charset=utf8,${encodeURIComponent(icsData)}`;
+  const { googleCalendarUrl, icsDownloadUrl } = buildCalendarLinks({
+    eventName,
+    eventDate,
+    eventLocation,
+    eventDetails,
+  });
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 my-3">

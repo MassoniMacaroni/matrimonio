@@ -14,6 +14,7 @@
 import "@puckeditor/core/puck.css";
 import type { Data } from "@puckeditor/core";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Client } from "./client";
 import { getPage } from "../../../lib/get-page";
 
@@ -45,6 +46,10 @@ export default async function Page({
 }: {
   params: Promise<{ puckPath: string[] }>;
 }) {
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
+
   const { puckPath = [] } = await params;
   const path = `/${puckPath.join("/")}`;
   const data = getPage(path);

@@ -1,5 +1,6 @@
 import "@puckeditor/core/puck.css";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Client } from "../puck/[...puckPath]/client";
 import { getPage } from "../../lib/get-page";
 
@@ -8,6 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default async function EditPage() {
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
+
   const path = "/";
   const data = getPage(path);
 

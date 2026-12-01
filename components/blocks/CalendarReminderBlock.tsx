@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { VintageSaveTheDateStamp, RibbonDivider } from "../decorations/Illustrations";
+import { buildCalendarLinks } from "@/lib/calendar";
 
 export type CalendarReminderBlockProps = {
   title?: string;
@@ -25,29 +26,12 @@ export const CalendarReminderBlock: React.FC<CalendarReminderBlockProps> = ({
 }) => {
   const shouldReduceMotion = useReducedMotion();
 
-  // Google Calendar URL generator
-  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-    eventName
-  )}&dates=${eventDate}/${eventDate}&details=${encodeURIComponent(
-    eventDetails
-  )}&location=${encodeURIComponent(eventLocation)}`;
-
-  // iCal / ICS data URI for 1-click download on Apple / Outlook
-  const icsData = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Jules & Jon//Save the Date//EN",
-    "BEGIN:VEVENT",
-    `SUMMARY:${eventName}`,
-    `DESCRIPTION:${eventDetails}`,
-    `LOCATION:${eventLocation}`,
-    `DTSTART;VALUE=DATE:${eventDate}`,
-    `DTEND;VALUE=DATE:${eventDate}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  const icsDownloadUrl = `data:text/calendar;charset=utf8,${encodeURIComponent(icsData)}`;
+  const { googleCalendarUrl, icsDownloadUrl } = buildCalendarLinks({
+    eventName,
+    eventDate,
+    eventLocation,
+    eventDetails,
+  });
 
   return (
     <section className="py-10 px-4 text-center max-w-xl mx-auto">

@@ -61,11 +61,6 @@ const chunko = localFont({
 export const metadata: Metadata = {
   title: "Jules & Jon | Wedding Celebration",
   description: "Join us in celebrating the wedding of Jules & Jon on September 18th, 2027 in Sydney.",
-  icons: {
-    icon: "/images/khheart.png",
-    shortcut: "/images/khheart.png",
-    apple: "/images/khheart.png",
-  },
 };
 
 export const viewport: Viewport = {

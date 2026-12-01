@@ -4,6 +4,10 @@ import fs from "fs";
 import path from "path";
 
 export async function POST(request: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   const payload = await request.json();
   const filePath = path.join(process.cwd(), "data/puck.json");
   const fallbackPath = path.join(process.cwd(), "database.json");
@@ -30,6 +34,10 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   const { searchParams } = new URL(request.url);
   const targetPath = searchParams.get("path") || "/";
   const filePath = path.join(process.cwd(), "data/puck.json");

@@ -1,4 +1,6 @@
 import type { Config } from "@puckeditor/core";
+import { FontSizeField } from "./components/puck/FontSizeField";
+import { AlignmentField } from "./components/puck/AlignmentField";
 
 // Atomic Building Blocks
 import { ContainerBlock, ContainerBlockProps } from "./components/atomic/ContainerBlock";
@@ -385,19 +387,22 @@ export const config: Config<Props> = {
           options: fontStyleOptions,
         },
         size: {
-          type: "select",
-          label: "Font Size",
-          options: [
-            { label: "Small", value: "sm" },
-            { label: "Base", value: "base" },
-            { label: "Large", value: "lg" },
-            { label: "XL", value: "xl" },
-            { label: "2XL", value: "2xl" },
-            { label: "3XL", value: "3xl" },
-            { label: "4XL (Display)", value: "4xl" },
-            { label: "5XL (Huge)", value: "5xl" },
-            { label: "6XL (Gigantic)", value: "6xl" },
-          ],
+          type: "custom",
+          label: "Font Size (px)",
+          render: ({ field, name, value, onChange }) => (
+            <FontSizeField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={36}
+              min={12}
+              max={400}
+              sliderMax={240}
+              step={4}
+              legacyOverrides={{ sm: 14 }}
+            />
+          ),
         },
         color: {
           type: "select",
@@ -409,13 +414,17 @@ export const config: Config<Props> = {
           ],
         },
         align: {
-          type: "select",
+          type: "custom",
           label: "Alignment",
-          options: [
-            { label: "Center", value: "center" },
-            { label: "Left", value: "left" },
-            { label: "Right", value: "right" },
-          ],
+          render: ({ field, name, value, onChange }) => (
+            <AlignmentField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPercent={50}
+            />
+          ),
         },
         uppercase: {
           type: "radio",
@@ -458,9 +467,9 @@ export const config: Config<Props> = {
         text: "SAVE THE DATE",
         as: "h2",
         fontStyle: "retro",
-        size: "3xl",
+        size: 36,
         color: "primary",
-        align: "center",
+        align: 50,
         uppercase: false,
         tracking: "normal",
         withSparkles: false,
@@ -478,19 +487,21 @@ export const config: Config<Props> = {
           options: fontStyleOptions,
         },
         size: {
-          type: "select",
-          label: "Font Size",
-          options: [
-            { label: "Extra Small (12-14px)", value: "xs" },
-            { label: "Small (14-16px)", value: "sm" },
-            { label: "Base (16-18px)", value: "base" },
-            { label: "Large (18-20px)", value: "lg" },
-            { label: "XL (20-24px)", value: "xl" },
-            { label: "2XL (24-30px)", value: "2xl" },
-            { label: "3XL (30-36px)", value: "3xl" },
-            { label: "4XL (Display)", value: "4xl" },
-            { label: "5XL (Huge)", value: "5xl" },
-          ],
+          type: "custom",
+          label: "Font Size (px)",
+          render: ({ field, name, value, onChange }) => (
+            <FontSizeField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={16}
+              min={10}
+              max={200}
+              sliderMax={120}
+              step={2}
+            />
+          ),
         },
         color: {
           type: "select",
@@ -551,7 +562,7 @@ export const config: Config<Props> = {
       defaultProps: {
         content: "Save our date on your calendar. Formal invitations & RSVP to follow.",
         fontStyle: "serif",
-        size: "sm",
+        size: 16,
         color: "body",
         align: "center",
         uppercase: false,

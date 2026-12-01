@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { getResponsiveFontSize, resolveFontSizePx } from "@/lib/fontSize";
 
 export type TextBlockProps = {
   content?: string;
@@ -15,7 +16,7 @@ export type TextBlockProps = {
     | "pillar"
     | "craze"
     | "chunko";
-  size?: "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl";
+  size?: number | string;
   color?: "body" | "primary" | "muted";
   align?: "center" | "left" | "right";
   uppercase?: boolean;
@@ -35,18 +36,6 @@ const fontStyleClasses: Record<string, string> = {
   pillar: "font-pillar tracking-wide",
   craze: "font-craze tracking-wider",
   chunko: "font-chunko tracking-normal",
-};
-
-const sizeClasses = {
-  xs: "text-xs sm:text-sm",
-  sm: "text-sm sm:text-base",
-  base: "text-base sm:text-lg",
-  lg: "text-lg sm:text-xl",
-  xl: "text-xl sm:text-2xl",
-  "2xl": "text-2xl sm:text-3xl",
-  "3xl": "text-3xl sm:text-4xl",
-  "4xl": "text-3xl sm:text-4xl md:text-5xl",
-  "5xl": "text-4xl sm:text-5xl md:text-6xl lg:text-7xl",
 };
 
 const colorClasses = {
@@ -84,7 +73,7 @@ const mbClasses = {
 export const TextBlock: React.FC<TextBlockProps> = ({
   content = "Your text here...",
   fontStyle = "serif",
-  size = "sm",
+  size = 16,
   color = "body",
   align = "center",
   uppercase = false,
@@ -94,17 +83,18 @@ export const TextBlock: React.FC<TextBlockProps> = ({
 }) => {
   if (!content) return null;
 
+  const fontSizePx = resolveFontSizePx(size, 16);
+
   return (
     <p
+      style={{ fontSize: getResponsiveFontSize(fontSizePx) }}
       className={`leading-relaxed ${fontStyleClasses[fontStyle] || fontStyleClasses.serif} ${
-        sizeClasses[size] || sizeClasses.sm
-      } ${colorClasses[color] || colorClasses.body} ${
-        alignClasses[align] || alignClasses.center
-      } ${trackingClasses[tracking] || trackingClasses.normal} ${
-        maxWidthClasses[maxWidth] || maxWidthClasses.sm
-      } ${mbClasses[marginBottom] || mbClasses.sm} ${
-        uppercase ? "uppercase" : ""
-      }`}
+        colorClasses[color] || colorClasses.body
+      } ${alignClasses[align] || alignClasses.center} ${
+        trackingClasses[tracking] || trackingClasses.normal
+      } ${maxWidthClasses[maxWidth] || maxWidthClasses.sm} ${
+        mbClasses[marginBottom] || mbClasses.sm
+      } ${uppercase ? "uppercase" : ""}`}
     >
       {content}
     </p>
