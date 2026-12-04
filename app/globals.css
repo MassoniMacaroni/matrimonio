@@ -62,6 +62,12 @@
   --foreground: #4a2824;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background-color: #f6efe5;
   color: #4a2824;
@@ -160,6 +166,11 @@ div:has(> [data-placement-border]),
   width: auto !important;
   max-width: 100%;
   margin-bottom: 0 !important;
+}
+
+.flex-row-items [data-heading-spacer],
+.center-split-row [data-heading-spacer] {
+  display: none !important;
 }
 
 .flex-row-items [data-heading-target],

@@ -41,6 +41,10 @@ export default async function Page({
     return notFound();
   }
 
-  return <Client data={data} />;
+  return (
+    <main className="relative w-full min-h-screen overflow-x-clip flex flex-col justify-between">
+      <Client data={data} />
+    </main>
+  );
 }
 

@@ -19,7 +19,7 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="w-full min-h-screen flex flex-col justify-between">
+    <main className="relative w-full min-h-screen overflow-x-clip flex flex-col justify-between">
       <Client data={data} />
     </main>
   );

@@ -96,10 +96,16 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
     }
     return `clamp(${-absPx}px, -${vw}vw, ${-minAbs}px) 0`;
   })();
-  const positionStyle: React.CSSProperties = {
-    left: `${alignPercent}%`,
-    transform: `translateX(-${alignPercent}%)`,
-    ...(responsiveOffsetX ? { translate: responsiveOffsetX } : {}),
+  const positionStyle: React.CSSProperties = responsiveOffsetX
+    ? { translate: responsiveOffsetX }
+    : {};
+  const leftSpacerStyle: React.CSSProperties = {
+    flex: `${alignPercent} 1 0%`,
+    minWidth: 0,
+  };
+  const rightSpacerStyle: React.CSSProperties = {
+    flex: `${100 - alignPercent} 1 0%`,
+    minWidth: 0,
   };
   const trackingCompensationStyle = {
     "--heading-trailing-tracking": trailingTracking,
@@ -121,8 +127,8 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
     : "leading-tight";
 
   const widthAndWrapClass = wrap
-    ? `w-fit max-w-full whitespace-pre-line break-words text-balance ${textAlignClass}`
-    : "w-max whitespace-nowrap";
+    ? `w-fit max-w-full min-w-0 shrink whitespace-pre-line break-words text-balance ${textAlignClass}`
+    : "w-max shrink-0 whitespace-nowrap";
 
   const baseHeadingClassName = `${fontStyleClasses[fontStyle] || fontStyleClasses.retro} ${
     trackingClasses[tracking] || trackingClasses.normal
@@ -132,14 +138,15 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
     return (
       <div
         data-heading-wrapper=""
-        className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}
+        className={`w-full flex items-center ${mbClasses[marginBottom] || mbClasses.sm}`}
       >
+        <span aria-hidden="true" data-heading-spacer="" style={leftSpacerStyle} />
         <div
           data-heading-target=""
           data-heading-wrap={wrap ? "true" : undefined}
           style={{ ...positionStyle, ...trackingCompensationStyle }}
           className={`relative flex items-center gap-2 ${
-            wrap ? "w-fit max-w-full" : "w-max"
+            wrap ? "w-fit max-w-full min-w-0 shrink" : "w-max shrink-0"
           }`}
         >
           <SparkleCluster className="shrink-0" color={resolvedColor} />
@@ -155,6 +162,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
           </Tag>
           <SparkleCluster className="shrink-0" color={resolvedColor} />
         </div>
+        <span aria-hidden="true" data-heading-spacer="" style={rightSpacerStyle} />
       </div>
     );
   }
@@ -162,8 +170,9 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
   return (
     <div
       data-heading-wrapper=""
-      className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}
+      className={`w-full flex items-center ${mbClasses[marginBottom] || mbClasses.sm}`}
     >
+      <span aria-hidden="true" data-heading-spacer="" style={leftSpacerStyle} />
       <Tag
         data-heading-target=""
         data-heading-uppercase={uppercase ? "true" : undefined}
@@ -178,6 +187,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
       >
         {text}
       </Tag>
+      <span aria-hidden="true" data-heading-spacer="" style={rightSpacerStyle} />
     </div>
   );
 };

@@ -406,7 +406,7 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
       <div
         className={`relative ${
           fullBleed
-            ? "w-screen relative left-1/2 -translate-x-1/2 max-w-[100vw]"
+            ? "w-full"
             : "w-full max-w-7xl mx-auto px-4"
         }`}
         onMouseEnter={() => setIsHovered(true)}

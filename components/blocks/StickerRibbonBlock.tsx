@@ -157,7 +157,7 @@ export const StickerRibbonBlock: React.FC<StickerRibbonBlockProps> = ({
       <div
         className={`${
           fullBleed
-            ? "w-screen relative left-1/2 -translate-x-1/2 max-w-[100vw] px-2 sm:px-8"
+            ? "w-full px-2 sm:px-8"
             : `${maxWidthClass} px-2 sm:px-4`
         }`}
       >

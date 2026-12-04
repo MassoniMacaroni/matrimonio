@@ -252,17 +252,46 @@
         "props": {
           "content": [
             {
+              "type": "TextBlock",
+              "props": {
+                "id": "hero-welcome",
+                "content": "",
+                "fontStyle": "serif",
+                "size": 12,
+                "color": "body",
+                "align": "center",
+                "uppercase": false,
+                "tracking": "normal",
+                "maxWidth": "sm",
+                "marginBottom": "none"
+              }
+            }
+          ],
+          "id": "hero-container",
+          "variant": "standard",
+          "maxWidth": "full",
+          "paddingY": "xl",
+          "align": "center",
+          "showDivider": false,
+          "animate": true
+        }
+      },
+      {
+        "type": "ContainerBlock",
+        "props": {
+          "content": [
+            {
               "type": "FlexRowBlock",
               "props": {
                 "items": [
                   {
                     "type": "HeadingBlock",
                     "props": {
-                      "id": "hero-name-jules",
+                      "id": "HeadingBlock-f9c72d6b-f3d2-424e-8167-4cd02301afc3",
                       "text": "Julia Boylan",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 212,
+                      "size": 220,
                       "color": "primary",
                       "align": 52,
                       "uppercase": true,
@@ -276,7 +305,7 @@
                   {
                     "type": "AnimatedImageBlock",
                     "props": {
-                      "id": "AnimatedImageBlock-dd497dbb-1a11-4d8b-9f97-f5d7a5136ecd",
+                      "id": "AnimatedImageBlock-24636d20-503f-4228-92c6-ff8b48264441",
                       "imageType": "url",
                       "illustration": "cherries",
                       "src": "/images/khheart.png",
@@ -305,11 +334,11 @@
                   {
                     "type": "HeadingBlock",
                     "props": {
-                      "id": "hero-name-jon",
+                      "id": "HeadingBlock-0cd22006-bd2b-4181-a427-e4d4d8fb641d",
                       "text": "JONATHAN Mason",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 212,
+                      "size": 220,
                       "color": "primary",
                       "align": 50,
                       "uppercase": true,
@@ -321,7 +350,7 @@
                     }
                   }
                 ],
-                "id": "hero-names-row",
+                "id": "FlexRowBlock-a2b98eed-0345-4983-a079-0c9f7a0be154",
                 "justify": "center-split",
                 "pinMiddle": false,
                 "gap": "lg",
@@ -331,7 +360,7 @@
             {
               "type": "TextBlock",
               "props": {
-                "id": "hero-welcome",
+                "id": "TextBlock-bcbcfcae-4d9c-46cc-8827-32024a801672",
                 "content": "",
                 "fontStyle": "serif",
                 "size": 12,
@@ -344,10 +373,10 @@
               }
             }
           ],
-          "id": "hero-container",
+          "id": "ContainerBlock-1b40ab74-5ee7-404c-88b3-69eae0ca52ea",
           "variant": "standard",
           "maxWidth": "full",
-          "paddingY": "md",
+          "paddingY": "xl",
           "align": "center",
           "showDivider": false,
           "animate": true
@@ -363,7 +392,7 @@
                 "id": "TextBlock-d5914980-2dfe-40a7-b138-42d84c710a0a",
                 "content": "WE'RE TYING THE KNOT!\n",
                 "fontStyle": "sans",
-                "size": 14,
+                "size": 18,
                 "color": "#982f25",
                 "align": "center",
                 "uppercase": true,
@@ -378,7 +407,7 @@
                 "id": "TextBlock-7355cf00-0ad4-4ef5-8667-2cb76021202e",
                 "content": "\nFORMAL INVITATIONS, DETAILS & RSVP TO FOLLOW.",
                 "fontStyle": "sans",
-                "size": 10,
+                "size": 14,
                 "color": "muted",
                 "align": "center",
                 "uppercase": true,
@@ -476,8 +505,8 @@
             }
           ],
           "variant": "standard",
-          "maxWidth": "xl",
-          "paddingY": "lg",
+          "maxWidth": "lg",
+          "paddingY": "xl",
           "align": "center",
           "showDivider": false,
           "animate": true,
@@ -572,7 +601,7 @@
                 "id": "AnimatedImageBlock-c319c521-7523-472a-889d-e44a4a6cffe3",
                 "imageType": "url",
                 "illustration": "cherries",
-                "src": "/images/redflowers.png",
+                "src": "/images/discoball.png",
                 "alt": "Wedding decoration",
                 "frameStyle": "none",
                 "size": "sm",
@@ -580,8 +609,8 @@
                 "caption": "",
                 "rotation": "0",
                 "animation": "float-sway",
-                "speed": "normal",
-                "delay": "0",
+                "speed": "fast",
+                "delay": "1",
                 "hoverEffect": "lift",
                 "placement": "corner-bottom-left",
                 "align": "right",
@@ -589,12 +618,26 @@
                 "zIndex": "normal",
                 "linkUrl": "",
                 "newTab": false,
-                "paddingLeft": -36,
+                "paddingLeft": -31,
                 "paddingRight": -12,
                 "borderStyle": "thin-white",
                 "shadowStyle": "flat"
               }
-            },
+            }
+          ],
+          "id": "ContainerBlock-2adf0e78-c3aa-40ff-96c6-97518fa23088",
+          "variant": "standard",
+          "maxWidth": "full",
+          "paddingY": "md",
+          "align": "center",
+          "showDivider": false,
+          "animate": true
+        }
+      },
+      {
+        "type": "ContainerBlock",
+        "props": {
+          "content": [
             {
               "type": "AnimatedImageBlock",
               "props": {
@@ -625,36 +668,21 @@
               }
             },
             {
-              "type": "HeadingBlock",
-              "props": {
-                "id": "calendar-title",
-                "text": "mark your calendar",
-                "as": "h2",
-                "fontStyle": "craze",
-                "size": 20,
-                "color": "primary",
-                "align": "center",
-                "uppercase": false,
-                "tracking": "normal",
-                "withSparkles": false,
-                "marginBottom": "sm"
-              }
-            },
-            {
               "type": "AddToCalendarBlock",
               "props": {
                 "id": "calendar-buttons",
                 "eventName": "Jules & Jon Wedding",
                 "eventDate": "20270918",
                 "eventLocation": "The Rocks, Sydney NSW, Australia",
-                "eventDetails": "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow."
+                "eventDetails": "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
+                "primaryBgColor": "#c97b7b"
               }
             }
           ],
           "id": "calendar-reminder-container",
           "variant": "standard",
           "maxWidth": "xl",
-          "paddingY": "lg",
+          "paddingY": "sm",
           "align": "center",
           "showDivider": false,
           "animate": true
