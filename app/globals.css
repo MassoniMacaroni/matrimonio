@@ -148,9 +148,17 @@ div:has(> [data-placement-border]),
   flex: 0 0 auto;
 }
 
+.flex-row-items > *:has([data-heading-wrap="true"]),
+.flex-row-items > * > [data-heading-wrapper]:has([data-heading-wrap="true"]) {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .flex-row-items [data-heading-wrapper],
 .center-split-row [data-heading-wrapper] {
   width: auto !important;
+  max-width: 100%;
   margin-bottom: 0 !important;
 }
 
@@ -158,6 +166,10 @@ div:has(> [data-placement-border]),
 .center-split-row [data-heading-target] {
   left: auto !important;
   transform: none !important;
+}
+
+.flex-row-items [data-heading-target]:not([data-heading-wrap="true"]),
+.center-split-row [data-heading-target]:not([data-heading-wrap="true"]) {
   margin-right: calc(-1 * var(--heading-trailing-tracking, 0em));
 }
 

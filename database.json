@@ -259,16 +259,18 @@
                     "type": "HeadingBlock",
                     "props": {
                       "id": "hero-name-jules",
-                      "text": "Julia",
+                      "text": "Julia Boylan",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 152,
+                      "size": 200,
                       "color": "primary",
-                      "align": "right",
+                      "align": 52,
                       "uppercase": true,
                       "tracking": "wide",
                       "withSparkles": false,
-                      "marginBottom": "none"
+                      "marginBottom": "none",
+                      "wrap": true,
+                      "offsetX": 26
                     }
                   },
                   {
@@ -280,7 +282,7 @@
                       "src": "/images/khheart.png",
                       "alt": "Wedding decoration",
                       "frameStyle": "none",
-                      "size": "xs",
+                      "size": "md",
                       "aspectRatio": "auto",
                       "caption": "",
                       "rotation": "0",
@@ -289,32 +291,36 @@
                       "delay": "0",
                       "hoverEffect": "lift",
                       "placement": "inline",
-                      "align": "left",
+                      "align": "center",
                       "hideOnMobile": false,
                       "zIndex": "normal",
                       "linkUrl": "",
-                      "newTab": false
+                      "newTab": false,
+                      "paddingLeft": -19,
+                      "paddingRight": 0
                     }
                   },
                   {
                     "type": "HeadingBlock",
                     "props": {
                       "id": "hero-name-jon",
-                      "text": "JONATHAN",
+                      "text": "JONATHAN Mason",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 152,
+                      "size": 200,
                       "color": "primary",
-                      "align": 0,
+                      "align": 50,
                       "uppercase": true,
                       "tracking": "wide",
                       "withSparkles": false,
-                      "marginBottom": "none"
+                      "marginBottom": "none",
+                      "wrap": true,
+                      "offsetX": -26
                     }
                   }
                 ],
                 "id": "hero-names-row",
-                "justify": "center",
+                "justify": "center-split",
                 "pinMiddle": false,
                 "gap": "lg",
                 "wrap": false
@@ -324,7 +330,7 @@
               "type": "TextBlock",
               "props": {
                 "id": "hero-welcome",
-                "content": "We're tying the knot! ",
+                "content": "",
                 "fontStyle": "serif",
                 "size": 12,
                 "color": "body",
@@ -334,30 +340,45 @@
                 "maxWidth": "sm",
                 "marginBottom": "none"
               }
-            },
-            {
-              "type": "TextBlock",
-              "props": {
-                "id": "TextBlock-1c65ba91-cbde-4869-9310-bc8507862f08",
-                "content": "Formal invitations, details & RSVP to follow.",
-                "fontStyle": "serif",
-                "size": 12,
-                "color": "body",
-                "align": "center",
-                "uppercase": false,
-                "tracking": "normal",
-                "maxWidth": "sm",
-                "marginBottom": "lg"
-              }
             }
           ],
           "id": "hero-container",
           "variant": "standard",
           "maxWidth": "full",
-          "paddingY": "none",
+          "paddingY": "md",
           "align": "center",
           "showDivider": false,
           "animate": true
+        }
+      },
+      {
+        "type": "TextBlock",
+        "props": {
+          "id": "TextBlock-c29d783b-1cae-497b-9978-063ffa51f0c2",
+          "content": "We're tying the knot! ",
+          "fontStyle": "serif",
+          "size": 14,
+          "color": "body",
+          "align": "center",
+          "uppercase": false,
+          "tracking": "normal",
+          "maxWidth": "sm",
+          "marginBottom": "none"
+        }
+      },
+      {
+        "type": "TextBlock",
+        "props": {
+          "id": "TextBlock-1c65ba91-cbde-4869-9310-bc8507862f08",
+          "content": "Formal invitations, details & RSVP to follow.",
+          "fontStyle": "serif",
+          "size": 14,
+          "color": "body",
+          "align": "center",
+          "uppercase": false,
+          "tracking": "normal",
+          "maxWidth": "sm",
+          "marginBottom": "lg"
         }
       },
       {
@@ -373,13 +394,13 @@
           "uppercase": false,
           "tracking": "normal",
           "withSparkles": false,
-          "marginBottom": "lg"
+          "marginBottom": "none"
         }
       },
       {
         "type": "ButtonBlock",
         "props": {
-          "label": "Saturday, September 18th 2027",
+          "label": "SATURDAY, SEPTEMBER 18TH 2027",
           "url": "#",
           "variant": "rect-filled",
           "fontStyle": "sans",

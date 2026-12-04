@@ -1,6 +1,7 @@
 import type { Config } from "@puckeditor/core";
 import { FontSizeField } from "./components/puck/FontSizeField";
 import { AlignmentField } from "./components/puck/AlignmentField";
+import { PaddingField } from "./components/puck/PaddingField";
 
 // Atomic Building Blocks
 import { ContainerBlock, ContainerBlockProps } from "./components/atomic/ContainerBlock";
@@ -426,6 +427,24 @@ export const config: Config<Props> = {
             />
           ),
         },
+        offsetX: {
+          type: "custom",
+          label: "X Offset (px)",
+          render: ({ field, name, value, onChange }) => (
+            <PaddingField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={0}
+              min={-200}
+              max={200}
+              sliderMin={-100}
+              sliderMax={100}
+              step={2}
+            />
+          ),
+        },
         uppercase: {
           type: "radio",
           label: "Uppercase",
@@ -452,6 +471,14 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        wrap: {
+          type: "radio",
+          label: "Text Wrapping",
+          options: [
+            { label: "Yes (Wrap)", value: true },
+            { label: "No (Single Line)", value: false },
+          ],
+        },
         marginBottom: {
           type: "select",
           label: "Bottom Margin",
@@ -470,9 +497,11 @@ export const config: Config<Props> = {
         size: 36,
         color: "primary",
         align: 50,
+        offsetX: 0,
         uppercase: false,
         tracking: "normal",
         withSparkles: false,
+        wrap: false,
         marginBottom: "sm",
       },
       render: (props) => <HeadingBlock {...props} />,
@@ -789,6 +818,42 @@ export const config: Config<Props> = {
             { label: "Right", value: "right" },
           ],
         },
+        paddingLeft: {
+          type: "custom",
+          label: "Left Padding (px)",
+          render: ({ field, name, value, onChange }) => (
+            <PaddingField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={0}
+              min={-80}
+              max={240}
+              sliderMin={-60}
+              sliderMax={120}
+              step={2}
+            />
+          ),
+        },
+        paddingRight: {
+          type: "custom",
+          label: "Right Padding (px)",
+          render: ({ field, name, value, onChange }) => (
+            <PaddingField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={0}
+              min={-80}
+              max={240}
+              sliderMin={-60}
+              sliderMax={120}
+              step={2}
+            />
+          ),
+        },
         hideOnMobile: {
           type: "radio",
           label: "Hide on Narrow Mobile (<640px)",
@@ -832,6 +897,8 @@ export const config: Config<Props> = {
         hoverEffect: "lift",
         placement: "inline",
         align: "center",
+        paddingLeft: 0,
+        paddingRight: 0,
         hideOnMobile: false,
         zIndex: "normal",
         linkUrl: "",

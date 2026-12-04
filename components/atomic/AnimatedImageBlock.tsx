@@ -83,6 +83,8 @@ export type AnimatedImageBlockProps = {
     | "fixed-left"
     | "fixed-right";
   align?: "center" | "left" | "right";
+  paddingLeft?: number;
+  paddingRight?: number;
   hideOnMobile?: boolean;
   zIndex?: "behind" | "normal" | "above";
 
@@ -138,6 +140,8 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
   hoverEffect = "lift",
   placement = "inline",
   align = "center",
+  paddingLeft = 0,
+  paddingRight = 0,
   hideOnMobile = false,
   zIndex = "normal",
   linkUrl = "",
@@ -408,13 +412,35 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
   }, [placement]);
 
   if (isInline) {
+    const rawLeft = Number(paddingLeft);
+    const rawRight = Number(paddingRight);
+    const leftVal = Number.isFinite(rawLeft) ? rawLeft : 0;
+    const rightVal = Number.isFinite(rawRight) ? rawRight : 0;
+    const paddingStyle: React.CSSProperties | undefined =
+      leftVal > 0 || rightVal > 0
+        ? {
+            paddingLeft: leftVal > 0 ? `${leftVal}px` : undefined,
+            paddingRight: rightVal > 0 ? `${rightVal}px` : undefined,
+          }
+        : undefined;
+    const negativeMarginStyle: React.CSSProperties | undefined =
+      leftVal < 0 || rightVal < 0
+        ? {
+            marginLeft: leftVal < 0 ? `${leftVal}px` : undefined,
+            marginRight: rightVal < 0 ? `${rightVal}px` : undefined,
+          }
+        : undefined;
+
     return (
       <div
         ref={rootRef}
         data-animated-image-inline=""
+        style={paddingStyle}
         className={`flex ${alignClasses[align] || alignClasses.center} shrink-0 my-2 ${zClass} ${mobileClass}`}
       >
-        {animatedElement}
+        <div className="inline-flex" style={negativeMarginStyle}>
+          {animatedElement}
+        </div>
       </div>
     );
   }

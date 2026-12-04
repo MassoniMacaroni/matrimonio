@@ -22,9 +22,11 @@ export type HeadingBlockProps = {
   size?: number | string;
   color?: "primary" | "body" | "muted";
   align?: AlignValue;
+  offsetX?: number;
   uppercase?: boolean;
   tracking?: "tight" | "normal" | "wide" | "widest";
   withSparkles?: boolean;
+  wrap?: boolean;
   marginBottom?: "none" | "sm" | "md" | "lg";
 };
 
@@ -34,11 +36,11 @@ const fontStyleClasses: Record<string, string> = {
   serif: "font-serif font-bold",
   sans: "font-sans font-bold",
   mono: "font-mono font-medium",
-  harmera: "font-harmera tracking-wide",
-  primate: "font-primate tracking-wider",
-  pillar: "font-pillar tracking-wide",
-  craze: "font-craze tracking-wider",
-  chunko: "font-chunko tracking-normal",
+  harmera: "font-harmera",
+  primate: "font-primate",
+  pillar: "font-pillar",
+  craze: "font-craze",
+  chunko: "font-chunko",
 };
 
 const colorClasses = {
@@ -75,27 +77,62 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
   size = 36,
   color = "primary",
   align = "center",
+  offsetX = 0,
   uppercase = false,
   tracking = "normal",
   withSparkles = false,
+  wrap = false,
   marginBottom = "sm",
 }) => {
   const fontSizePx = resolveFontSizePx(size, 36, { sm: 14 });
   const alignPercent = resolveAlignmentPercent(align, 50);
   const trailingTracking = trailingTrackingMap[tracking] || "0em";
+  const parsedOffsetX = typeof offsetX === "number" ? offsetX : Number(offsetX);
+  const resolvedOffsetX = Number.isFinite(parsedOffsetX) ? parsedOffsetX : 0;
+  const responsiveOffsetX = (() => {
+    if (resolvedOffsetX === 0) return undefined;
+    if (Math.abs(resolvedOffsetX) <= 8) return `${resolvedOffsetX}px 0`;
+    const absPx = Math.abs(resolvedOffsetX);
+    const minAbs = Math.max(4, Math.round(absPx * 0.4));
+    const vw = (absPx / 11).toFixed(2);
+    if (resolvedOffsetX > 0) {
+      return `clamp(${minAbs}px, ${vw}vw, ${absPx}px) 0`;
+    }
+    return `clamp(${-absPx}px, -${vw}vw, ${-minAbs}px) 0`;
+  })();
   const positionStyle: React.CSSProperties = {
     left: `${alignPercent}%`,
     transform: `translateX(-${alignPercent}%)`,
+    ...(responsiveOffsetX ? { translate: responsiveOffsetX } : {}),
   };
   const trackingCompensationStyle = {
     "--heading-trailing-tracking": trailingTracking,
   } as React.CSSProperties;
 
+  const textAlignClass =
+    alignPercent <= 33
+      ? "text-left"
+      : alignPercent >= 67
+      ? "text-right"
+      : "text-center";
+
+  const lineHeightClass = wrap
+    ? uppercase
+      ? "leading-[0.95]"
+      : fontStyle === "script"
+      ? "leading-[1.2]"
+      : "leading-[1.08]"
+    : "leading-tight";
+
+  const widthAndWrapClass = wrap
+    ? `w-fit max-w-full whitespace-pre-line break-words text-balance ${textAlignClass}`
+    : "w-max whitespace-nowrap";
+
   const baseHeadingClassName = `${fontStyleClasses[fontStyle] || fontStyleClasses.retro} ${
     colorClasses[color] || colorClasses.primary
   } ${trackingClasses[tracking] || trackingClasses.normal} ${
     uppercase ? "uppercase" : ""
-  } leading-tight whitespace-nowrap`;
+  } ${lineHeightClass}`;
 
   if (withSparkles) {
     return (
@@ -105,17 +142,24 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
       >
         <div
           data-heading-target=""
+          data-heading-wrap={wrap ? "true" : undefined}
           style={{ ...positionStyle, ...trackingCompensationStyle }}
-          className="relative flex items-center gap-2 w-max"
+          className={`relative flex items-center gap-2 ${
+            wrap ? "w-fit max-w-full" : "w-max"
+          }`}
         >
-          <SparkleCluster />
+          <SparkleCluster className="shrink-0" />
           <Tag
             style={{ fontSize: getResponsiveFontSize(fontSizePx) }}
-            className={`${baseHeadingClassName} mb-0`}
+            className={`${baseHeadingClassName} ${
+              wrap
+                ? `min-w-0 whitespace-pre-line break-words text-balance ${textAlignClass}`
+                : "whitespace-nowrap"
+            } mb-0`}
           >
             {text}
           </Tag>
-          <SparkleCluster />
+          <SparkleCluster className="shrink-0" />
         </div>
       </div>
     );
@@ -129,12 +173,13 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
       <Tag
         data-heading-target=""
         data-heading-uppercase={uppercase ? "true" : undefined}
+        data-heading-wrap={wrap ? "true" : undefined}
         style={{
           fontSize: getResponsiveFontSize(fontSizePx),
           ...positionStyle,
           ...trackingCompensationStyle,
         }}
-        className={`${baseHeadingClassName} relative w-max mb-0`}
+        className={`${baseHeadingClassName} relative ${widthAndWrapClass} mb-0`}
       >
         {text}
       </Tag>
