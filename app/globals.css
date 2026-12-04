@@ -163,6 +163,7 @@ div:has(> [data-placement-border]),
 
 .flex-row-items [data-heading-wrapper],
 .center-split-row [data-heading-wrapper] {
+  display: block !important;
   width: auto !important;
   max-width: 100%;
   margin-bottom: 0 !important;

@@ -167,9 +167,11 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
   const [isPausedByUser, setIsPausedByUser] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [singleSetWidth, setSingleSetWidth] = useState(0);
 
-  // Drag interaction state
+  // Drag interaction & loop measurement refs (kept in refs so image loads never restart rAF)
+  const singleSetWidthRef = useRef(0);
+  const isSetReadyRef = useRef(false);
+  const hasInitializedRightDirRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartScrollLeftRef = useRef(0);
   const hasDraggedRef = useRef(false);
@@ -199,38 +201,69 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
     }, resumeDelay);
   }, []);
 
-  // Measure the width of one complete set of images
+  // Measure the exact repeating period of one complete set of images
   const measureSetWidth = useCallback(() => {
-    if (!scrollRef.current) return;
-    const scrollW = scrollRef.current.scrollWidth;
-    if (scrollW > 0) {
-      const oneSet = scrollW / 3;
-      setSingleSetWidth(oneSet);
-      // Initialize to the middle set if currently at 0
-      if (scrollRef.current.scrollLeft === 0 && oneSet > 0) {
-        scrollRef.current.scrollLeft = oneSet;
-        currentScrollXRef.current = oneSet;
-      } else {
-        currentScrollXRef.current = scrollRef.current.scrollLeft;
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const firstEl = el.children[0] as HTMLElement | undefined;
+    const secondSetEl = el.children[safeImages.length] as HTMLElement | undefined;
+    const oneSet =
+      firstEl && secondSetEl && secondSetEl.offsetLeft > firstEl.offsetLeft
+        ? secondSetEl.offsetLeft - firstEl.offsetLeft
+        : el.scrollWidth / 3;
+
+    if (oneSet <= 0) return;
+
+    let allSet1Complete = true;
+    for (let i = 0; i < safeImages.length && i < el.children.length; i++) {
+      const img = el.children[i]?.querySelector("img");
+      if (img && !img.complete) {
+        allSet1Complete = false;
+        break;
       }
     }
-  }, []);
+
+    singleSetWidthRef.current = oneSet;
+    isSetReadyRef.current = allSet1Complete;
+
+    // For reverse-scrolling carousels, start in the middle set once Set 1 widths are stable
+    if (
+      direction === "right" &&
+      !hasInitializedRightDirRef.current &&
+      allSet1Complete &&
+      el.scrollLeft === 0
+    ) {
+      el.scrollLeft = oneSet;
+      currentScrollXRef.current = oneSet;
+      hasInitializedRightDirRef.current = true;
+    }
+  }, [direction, safeImages.length]);
 
   useEffect(() => {
+    hasInitializedRightDirRef.current = false;
     measureSetWidth();
 
-    const handleResize = () => {
-      measureSetWidth();
+    const el = scrollRef.current;
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" && el
+        ? new ResizeObserver(() => measureSetWidth())
+        : null;
+    if (resizeObserver && el) {
+      resizeObserver.observe(el);
+    }
+
+    window.addEventListener("resize", measureSetWidth);
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", measureSetWidth);
     };
+  }, [measureSetWidth]);
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [measureSetWidth, safeImages.length]);
-
-  // When images load, re-measure to ensure accurate width
-  const handleImageLoad = () => {
+  // When images load or error, re-measure without resetting scroll position
+  const handleImageLoad = useCallback(() => {
     measureSetWidth();
-  };
+  }, [measureSetWidth]);
 
   // Continuous auto-sliding animation frame loop
   useEffect(() => {
@@ -249,22 +282,26 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
       const deltaTime = Math.min((currentTime - lastTime) / 1000, 0.1);
       lastTime = currentTime;
 
+      const oneSet = singleSetWidthRef.current;
       const canAutoScroll =
         !isPausedByUser &&
         baseSpeed > 0 &&
         !isDragging &&
         !(pauseOnHover && isHovered) &&
-        !isInteractingRef.current;
+        !isInteractingRef.current &&
+        oneSet > 0;
 
-      if (canAutoScroll && singleSetWidth > 0) {
+      if (canAutoScroll) {
         const movePixels = baseSpeed * deltaTime * (direction === "right" ? -1 : 1);
         currentScrollXRef.current += movePixels;
 
-        // Seamless infinite looping wrap
-        if (currentScrollXRef.current >= singleSetWidth * 2) {
-          currentScrollXRef.current -= singleSetWidth;
-        } else if (currentScrollXRef.current <= singleSetWidth * 0.1) {
-          currentScrollXRef.current += singleSetWidth;
+        // Only wrap once all Set 1 images have completed so we never loop over partial widths
+        if (isSetReadyRef.current) {
+          if (currentScrollXRef.current >= oneSet * 2) {
+            currentScrollXRef.current -= oneSet;
+          } else if (direction === "right" && currentScrollXRef.current <= oneSet * 0.1) {
+            currentScrollXRef.current += oneSet;
+          }
         }
 
         el.scrollLeft = currentScrollXRef.current;
@@ -278,25 +315,20 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [
-    speed,
-    direction,
-    pauseOnHover,
-    isHovered,
-    isDragging,
-    isPausedByUser,
-    singleSetWidth,
-  ]);
+  }, [speed, direction, pauseOnHover, isHovered, isDragging, isPausedByUser]);
 
-  // Handle native scroll wrap checks
+  // Handle native scroll wrap checks only during manual user scrolling/dragging
   const handleScroll = () => {
     const el = scrollRef.current;
-    if (!el || singleSetWidth <= 0) return;
-    if (el.scrollLeft >= singleSetWidth * 2) {
-      el.scrollLeft -= singleSetWidth;
+    const oneSet = singleSetWidthRef.current;
+    if (!el || oneSet <= 0 || !isSetReadyRef.current) return;
+    if (!isDragging && !isInteractingRef.current) return;
+
+    if (el.scrollLeft >= oneSet * 2) {
+      el.scrollLeft -= oneSet;
       currentScrollXRef.current = el.scrollLeft;
-    } else if (el.scrollLeft <= singleSetWidth * 0.1) {
-      el.scrollLeft += singleSetWidth;
+    } else if (el.scrollLeft <= 2) {
+      el.scrollLeft += oneSet;
       currentScrollXRef.current = el.scrollLeft;
     }
   };
@@ -333,11 +365,18 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
 
   // Step scroll buttons (Previous / Next)
   const handleScrollStep = (directionStep: "prev" | "next") => {
-    if (!scrollRef.current) return;
+    const el = scrollRef.current;
+    if (!el) return;
     markUserInteraction(1500);
 
+    const oneSet = singleSetWidthRef.current;
     const stepAmount = 340;
-    scrollRef.current.scrollBy({
+    if (directionStep === "prev" && el.scrollLeft < stepAmount && oneSet > 0 && isSetReadyRef.current) {
+      el.scrollLeft += oneSet;
+      currentScrollXRef.current = el.scrollLeft;
+    }
+
+    el.scrollBy({
       left: directionStep === "next" ? stepAmount : -stepAmount,
       behavior: "smooth",
     });
@@ -457,6 +496,18 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
               ? "w-auto max-w-[85vw] sm:max-w-none"
               : aspectRatioClasses[aspectRatio] || aspectRatioClasses.portrait;
 
+            const renderCardImg = (extraClassName = "") => (
+              <img
+                src={img.url}
+                alt={img.alt || img.caption || `Carousel photo ${idx + 1}`}
+                onLoad={handleImageLoad}
+                onError={handleImageLoad}
+                draggable={false}
+                className={`${imgSizingClass} object-cover select-none pointer-events-none block${extraClassName ? ` ${extraClassName}` : ""}`}
+                loading="eager"
+              />
+            );
+
             return (
               <div
                 key={`${img.url}-${idx}`}
@@ -471,14 +522,7 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
                   <div
                     className={`relative overflow-hidden shrink-0 ${heightClasses[cardHeight]} ${containerAspectClass}`}
                   >
-                    <img
-                      src={img.url}
-                      alt={img.alt || img.caption || `Carousel photo ${idx + 1}`}
-                      onLoad={handleImageLoad}
-                      draggable={false}
-                      className={`${imgSizingClass} object-cover select-none pointer-events-none block`}
-                      loading={idx < 8 ? "eager" : "lazy"}
-                    />
+                    {renderCardImg()}
                     {(img.caption || img.subcaption) && (
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-2.5 pt-6 text-white text-left pointer-events-none">
                         {img.caption && (
@@ -505,14 +549,7 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
                     <div
                       className={`relative overflow-hidden rounded-xs bg-[#f6efe5] shrink-0 ${heightClasses[cardHeight]} ${containerAspectClass}`}
                     >
-                      <img
-                        src={img.url}
-                        alt={img.alt || img.caption || `Carousel photo ${idx + 1}`}
-                        onLoad={handleImageLoad}
-                        draggable={false}
-                        className={`${imgSizingClass} object-cover select-none pointer-events-none block`}
-                        loading={idx < 8 ? "eager" : "lazy"}
-                      />
+                      {renderCardImg()}
                     </div>
                     {(img.caption || img.subcaption) && (
                       <div className="pt-3 text-center w-full px-1">
@@ -547,14 +584,7 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
                     <div
                       className={`relative overflow-hidden rounded-md border border-[#b3392d]/15 bg-white shrink-0 ${heightClasses[cardHeight]} ${containerAspectClass}`}
                     >
-                      <img
-                        src={img.url}
-                        alt={img.alt || img.caption || `Carousel photo ${idx + 1}`}
-                        onLoad={handleImageLoad}
-                        draggable={false}
-                        className={`${imgSizingClass} object-cover select-none pointer-events-none block`}
-                        loading={idx < 8 ? "eager" : "lazy"}
-                      />
+                      {renderCardImg()}
                     </div>
                     {img.caption && (
                       <div className="pt-2 px-1 text-center">
@@ -584,14 +614,7 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
                       isAutoAspect ? "" : "min-w-[120px] sm:min-w-[140px]"
                     }`}
                   >
-                    <img
-                      src={img.url}
-                      alt={img.alt || img.caption || `Carousel photo ${idx + 1}`}
-                      onLoad={handleImageLoad}
-                      draggable={false}
-                      className={`${imgSizingClass} object-cover select-none pointer-events-none block transition-transform duration-500 group-hover:scale-105`}
-                      loading={idx < 8 ? "eager" : "lazy"}
-                    />
+                    {renderCardImg("transition-transform duration-500 group-hover:scale-105")}
                     {(img.caption || img.subcaption) && (
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-3 pt-6 text-white text-left">
                         {img.caption && (
@@ -616,14 +639,7 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
                       isAutoAspect ? "" : "min-w-[100px] sm:min-w-[120px]"
                     }`}
                   >
-                    <img
-                      src={img.url}
-                      alt={img.alt || img.caption || `Carousel photo ${idx + 1}`}
-                      onLoad={handleImageLoad}
-                      draggable={false}
-                      className={`${imgSizingClass} object-cover select-none pointer-events-none block`}
-                      loading={idx < 8 ? "eager" : "lazy"}
-                    />
+                    {renderCardImg()}
                   </div>
                 )}
               </div>

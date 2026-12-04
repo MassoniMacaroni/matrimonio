@@ -127,7 +127,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
     : "leading-tight";
 
   const widthAndWrapClass = wrap
-    ? `w-fit max-w-full min-w-0 shrink whitespace-pre-line break-words text-balance ${textAlignClass}`
+    ? `w-fit max-w-full whitespace-pre-line text-balance ${textAlignClass}`
     : "w-max shrink-0 whitespace-nowrap";
 
   const baseHeadingClassName = `${fontStyleClasses[fontStyle] || fontStyleClasses.retro} ${
@@ -146,7 +146,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
           data-heading-wrap={wrap ? "true" : undefined}
           style={{ ...positionStyle, ...trackingCompensationStyle }}
           className={`relative flex items-center gap-2 ${
-            wrap ? "w-fit max-w-full min-w-0 shrink" : "w-max shrink-0"
+            wrap ? "w-fit max-w-full" : "w-max shrink-0"
           }`}
         >
           <SparkleCluster className="shrink-0" color={resolvedColor} />
@@ -154,7 +154,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
             style={{ fontSize: getResponsiveFontSize(fontSizePx), color: resolvedColor }}
             className={`${baseHeadingClassName} ${
               wrap
-                ? `min-w-0 whitespace-pre-line break-words text-balance ${textAlignClass}`
+                ? `min-w-0 whitespace-pre-line text-balance ${textAlignClass}`
                 : "whitespace-nowrap"
             } mb-0`}
           >
