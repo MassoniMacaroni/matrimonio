@@ -262,9 +262,9 @@
                       "text": "Julia",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 142,
+                      "size": 152,
                       "color": "primary",
-                      "align": 70,
+                      "align": "right",
                       "uppercase": true,
                       "tracking": "wide",
                       "withSparkles": false,
@@ -289,7 +289,7 @@
                       "delay": "0",
                       "hoverEffect": "lift",
                       "placement": "inline",
-                      "align": "center",
+                      "align": "left",
                       "hideOnMobile": false,
                       "zIndex": "normal",
                       "linkUrl": "",
@@ -303,18 +303,18 @@
                       "text": "JONATHAN",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 162,
+                      "size": 152,
                       "color": "primary",
-                      "align": "left",
+                      "align": 0,
                       "uppercase": true,
-                      "tracking": "widest",
+                      "tracking": "wide",
                       "withSparkles": false,
                       "marginBottom": "none"
                     }
                   }
                 ],
                 "id": "hero-names-row",
-                "justify": "center-split",
+                "justify": "center",
                 "pinMiddle": false,
                 "gap": "lg",
                 "wrap": false
@@ -347,7 +347,7 @@
                 "uppercase": false,
                 "tracking": "normal",
                 "maxWidth": "sm",
-                "marginBottom": "none"
+                "marginBottom": "lg"
               }
             }
           ],
@@ -367,28 +367,28 @@
           "text": "Save the date",
           "as": "h3",
           "fontStyle": "craze",
-          "size": 16,
+          "size": 20,
           "color": "primary",
           "align": "center",
           "uppercase": false,
           "tracking": "normal",
           "withSparkles": false,
-          "marginBottom": "sm"
+          "marginBottom": "lg"
         }
       },
       {
-        "type": "TextBlock",
+        "type": "ButtonBlock",
         "props": {
-          "id": "hero-date",
-          "content": "Saturday, September 18th 2027",
-          "fontStyle": "serif",
-          "size": "base",
-          "color": "primary",
+          "label": "Saturday, September 18th 2027",
+          "url": "#",
+          "variant": "rect-filled",
+          "fontStyle": "sans",
+          "size": 14,
+          "icon": "none",
+          "download": "",
           "align": "center",
-          "uppercase": false,
-          "tracking": "wide",
-          "maxWidth": "sm",
-          "marginBottom": "none"
+          "newTab": false,
+          "id": "ButtonBlock-9836c5c5-6a99-4cd5-8050-48d92d77cc1a"
         }
       },
       {
@@ -482,8 +482,8 @@
                 "id": "calendar-title",
                 "text": "mark your calendar",
                 "as": "h2",
-                "fontStyle": "retro",
-                "size": 16,
+                "fontStyle": "craze",
+                "size": 20,
                 "color": "primary",
                 "align": "center",
                 "uppercase": false,

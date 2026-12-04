@@ -238,8 +238,8 @@ export const config: Config<Props> = {
           type: "select",
           label: "Justify",
           options: [
+            { label: "Center Group (Equal Spacing, Row Centered)", value: "center" },
             { label: "Symmetrical Center (Lock Middle to 50%)", value: "center-split" },
-            { label: "Center (Standard Flex)", value: "center" },
             { label: "Space Evenly", value: "evenly" },
             { label: "Space Between", value: "between" },
             { label: "Space Around", value: "around" },
@@ -668,12 +668,12 @@ export const config: Config<Props> = {
           type: "select",
           label: "Size",
           options: [
-            { label: "Extra Small (44px)", value: "xs" },
-            { label: "Small (72px)", value: "sm" },
-            { label: "Medium (112px)", value: "md" },
-            { label: "Large (160px)", value: "lg" },
-            { label: "Extra Large (224px)", value: "xl" },
-            { label: "2X Large (288px)", value: "2xl" },
+            { label: "Extra Small (40px → 100px)", value: "xs" },
+            { label: "Small (64px → 128px)", value: "sm" },
+            { label: "Medium (96px → 180px)", value: "md" },
+            { label: "Large (144px → 240px)", value: "lg" },
+            { label: "Extra Large (192px → 310px)", value: "xl" },
+            { label: "2X Large (240px → 380px)", value: "2xl" },
             { label: "Auto / Natural", value: "auto" },
           ],
         },
@@ -850,6 +850,7 @@ export const config: Config<Props> = {
           options: [
             { label: "Filled Red Pill", value: "pill-filled" },
             { label: "Outline Red Pill", value: "pill-outline" },
+            { label: "Red Rectangle", value: "rect-filled" },
             { label: "Text Link", value: "link" },
           ],
         },
@@ -887,12 +888,30 @@ export const config: Config<Props> = {
           label: "Font Style",
           options: fontStyleOptions,
         },
+        size: {
+          type: "custom",
+          label: "Font Size (px)",
+          render: ({ field, name, value, onChange }) => (
+            <FontSizeField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={14}
+              min={10}
+              max={120}
+              sliderMax={72}
+              step={2}
+            />
+          ),
+        },
       },
       defaultProps: {
         label: "Click Here",
         url: "#",
         variant: "pill-filled",
         fontStyle: "sans",
+        size: 14,
         icon: "none",
         download: "",
         align: "center",

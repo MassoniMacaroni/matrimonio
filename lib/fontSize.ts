@@ -53,7 +53,7 @@ export function getResponsiveFontSize(targetPx: number): string {
   const minPx =
     targetPx <= 40
       ? Math.round(targetPx * 0.8)
-      : Math.round(32 + (targetPx - 40) * 0.3);
+      : Math.min(48, Math.round(32 + (targetPx - 40) * 0.3));
 
   const preferredVw = (targetPx / 11).toFixed(2);
   return `clamp(${minPx}px, ${preferredVw}vw, ${targetPx}px)`;

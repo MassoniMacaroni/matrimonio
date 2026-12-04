@@ -24,8 +24,8 @@ const gapClasses: Record<string, string> = {
   none: "gap-0",
   sm: "gap-2",
   md: "gap-3 sm:gap-4 md:gap-6",
-  lg: "gap-6 sm:gap-8 md:gap-10",
-  xl: "gap-8 sm:gap-12 md:gap-16",
+  lg: "gap-4 sm:gap-6 md:gap-8 lg:gap-10",
+  xl: "gap-6 sm:gap-10 md:gap-14 lg:gap-16",
 };
 
 export const FlexRowBlock: React.FC<FlexRowBlockProps> = ({
@@ -40,7 +40,7 @@ export const FlexRowBlock: React.FC<FlexRowBlockProps> = ({
 
   const layoutClasses = isCenterSplit
     ? `relative w-full center-split-row ${gapClasses[gap] || "gap-3 sm:gap-4 md:gap-6"} my-2`
-    : `relative w-full flex items-center ${
+    : `relative w-full flex-row-items flex items-center ${
         justifyClasses[justify] || "justify-center"
       } ${gapClasses[gap] || "gap-3 sm:gap-4 md:gap-6"} ${
         wrap ? "flex-wrap" : "flex-nowrap"

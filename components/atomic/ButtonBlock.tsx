@@ -1,11 +1,12 @@
 "use client";
 
 import React from "react";
+import { getResponsiveFontSize, resolveFontSizePx } from "@/lib/fontSize";
 
 export type ButtonBlockProps = {
   label?: string;
   url?: string;
-  variant?: "pill-filled" | "pill-outline" | "link";
+  variant?: "pill-filled" | "pill-outline" | "rect-filled" | "link";
   icon?: "none" | "calendar" | "ical" | "external" | "heart";
   download?: string;
   align?: "center" | "left" | "right";
@@ -20,6 +21,7 @@ export type ButtonBlockProps = {
     | "pillar"
     | "craze"
     | "chunko";
+  size?: number | string;
 };
 
 const fontStyleClasses: Record<string, string> = {
@@ -49,6 +51,7 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
   align = "center",
   newTab = false,
   fontStyle = "sans",
+  size,
 }) => {
   const renderIcon = () => {
     switch (icon) {
@@ -107,6 +110,8 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
 
   const getStyleClass = () => {
     switch (variant) {
+      case "rect-filled":
+        return "inline-flex items-center justify-center gap-2 bg-[#b3392d] hover:bg-[#982f25] text-white font-medium tracking-wide px-5 py-2.5 rounded-none text-xs sm:text-sm transition-all shadow-xs hover:shadow-md hover:-translate-y-px active:translate-y-0 cursor-pointer";
       case "pill-outline":
         return "inline-flex items-center justify-center border border-[#b3392d] text-[#b3392d] bg-transparent hover:bg-[#b3392d]/10 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-xs";
       case "link":
@@ -117,6 +122,11 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
     }
   };
 
+  const fontSizeStyle =
+    size !== undefined && size !== ""
+      ? { fontSize: getResponsiveFontSize(resolveFontSizePx(size, 14)) }
+      : undefined;
+
   return (
     <div className={`flex w-full ${alignClasses[align] || "justify-center"} my-2`}>
       <a
@@ -124,6 +134,7 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
         target={newTab ? "_blank" : undefined}
         rel={newTab ? "noopener noreferrer" : undefined}
         download={download}
+        style={fontSizeStyle}
         className={`${getStyleClass()} ${fontStyleClasses[fontStyle] || ""}`}
       >
         {renderIcon()}

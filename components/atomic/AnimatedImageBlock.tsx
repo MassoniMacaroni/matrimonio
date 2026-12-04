@@ -91,14 +91,16 @@ export type AnimatedImageBlockProps = {
   newTab?: boolean;
 };
 
-const sizeClasses = {
-  xs: "w-10 sm:w-12",
-  sm: "w-16 sm:w-20",
-  md: "w-24 sm:w-32",
-  lg: "w-36 sm:w-44",
-  xl: "w-48 sm:w-60",
-  "2xl": "w-64 sm:w-80",
-  auto: "w-auto max-w-full",
+const sizeWidths: Record<
+  Exclude<NonNullable<AnimatedImageBlockProps["size"]>, "auto">,
+  string
+> = {
+  xs: "clamp(40px, 7.8vw, 100px)",
+  sm: "clamp(64px, 10vw, 128px)",
+  md: "clamp(96px, 14vw, 180px)",
+  lg: "clamp(144px, 19vw, 240px)",
+  xl: "clamp(192px, 24vw, 310px)",
+  "2xl": "clamp(240px, 29vw, 380px)",
 };
 
 const aspectClasses = {
@@ -159,7 +161,7 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
         <img
           src={src}
           alt={alt}
-          className={`w-full h-full rounded-xs select-none pointer-events-none ${
+          className={`w-full ${aspectRatio === "auto" ? "h-auto" : "h-full"} rounded-xs select-none pointer-events-none ${
             aspectClasses[aspectRatio] || "object-contain"
           }`}
           loading="lazy"
@@ -227,7 +229,8 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
         }`}
       >
         <div
-          className={`${sizeClasses[size] || sizeClasses.md} flex items-center justify-center overflow-hidden`}
+          style={size === "auto" ? undefined : { width: sizeWidths[size] || sizeWidths.md }}
+          className={`${size === "auto" ? "w-auto max-w-full" : ""} flex items-center justify-center overflow-hidden`}
         >
           {renderMedia()}
         </div>
@@ -408,6 +411,7 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
     return (
       <div
         ref={rootRef}
+        data-animated-image-inline=""
         className={`flex ${alignClasses[align] || alignClasses.center} shrink-0 my-2 ${zClass} ${mobileClass}`}
       >
         {animatedElement}

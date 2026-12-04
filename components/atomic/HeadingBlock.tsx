@@ -54,6 +54,13 @@ const trackingClasses = {
   widest: "tracking-[0.2em]",
 };
 
+const trailingTrackingMap: Record<string, string> = {
+  tight: "0em",
+  normal: "0em",
+  wide: "0.025em",
+  widest: "0.2em",
+};
+
 const mbClasses = {
   none: "mb-0",
   sm: "mb-2",
@@ -75,10 +82,14 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
 }) => {
   const fontSizePx = resolveFontSizePx(size, 36, { sm: 14 });
   const alignPercent = resolveAlignmentPercent(align, 50);
+  const trailingTracking = trailingTrackingMap[tracking] || "0em";
   const positionStyle: React.CSSProperties = {
     left: `${alignPercent}%`,
     transform: `translateX(-${alignPercent}%)`,
   };
+  const trackingCompensationStyle = {
+    "--heading-trailing-tracking": trailingTracking,
+  } as React.CSSProperties;
 
   const baseHeadingClassName = `${fontStyleClasses[fontStyle] || fontStyleClasses.retro} ${
     colorClasses[color] || colorClasses.primary
@@ -88,9 +99,13 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
 
   if (withSparkles) {
     return (
-      <div className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}>
+      <div
+        data-heading-wrapper=""
+        className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}
+      >
         <div
-          style={positionStyle}
+          data-heading-target=""
+          style={{ ...positionStyle, ...trackingCompensationStyle }}
           className="relative flex items-center gap-2 w-max"
         >
           <SparkleCluster />
@@ -107,11 +122,17 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({
   }
 
   return (
-    <div className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}>
+    <div
+      data-heading-wrapper=""
+      className={`w-full ${mbClasses[marginBottom] || mbClasses.sm}`}
+    >
       <Tag
+        data-heading-target=""
+        data-heading-uppercase={uppercase ? "true" : undefined}
         style={{
           fontSize: getResponsiveFontSize(fontSizePx),
           ...positionStyle,
+          ...trackingCompensationStyle,
         }}
         className={`${baseHeadingClassName} relative w-max mb-0`}
       >
