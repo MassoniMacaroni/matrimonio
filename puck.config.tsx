@@ -134,6 +134,28 @@ const colorField = (
   ),
 });
 
+const stickerBorderField = {
+  type: "select" as const,
+  label: "Sticker Border Effect",
+  options: [
+    { label: "None (Clean / Raw)", value: "none" },
+    { label: "Crisp White Die-Cut Outline", value: "white-diecut" },
+    { label: "Thin White Sticker Edge", value: "thin-white" },
+    { label: "Subtle Wedding Red Outline", value: "red-outline" },
+  ],
+};
+
+const stickerShadowField = {
+  type: "select" as const,
+  label: "Sticker Shadow Effect",
+  options: [
+    { label: "None (Flat / No Shadow)", value: "none" },
+    { label: "Realistic Sticker Depth Shadow", value: "sticker-depth" },
+    { label: "Soft Gentle Shadow", value: "soft" },
+    { label: "Flat Vintage Shadow", value: "flat" },
+  ],
+};
+
 export const config: Config<Props> = {
   categories: {
     layout: {
@@ -718,6 +740,8 @@ export const config: Config<Props> = {
             { label: "Washi Taped Top", value: "washi" },
           ],
         },
+        borderStyle: stickerBorderField,
+        shadowStyle: stickerShadowField,
         size: {
           type: "select",
           label: "Size",
@@ -915,6 +939,8 @@ export const config: Config<Props> = {
         src: "",
         alt: "Wedding decoration",
         frameStyle: "none",
+        borderStyle: "none",
+        shadowStyle: "none",
         size: "md",
         aspectRatio: "auto",
         caption: "",
@@ -1778,26 +1804,8 @@ export const config: Config<Props> = {
             { label: "Extra Large (112px)", value: "xl" },
           ],
         },
-        borderStyle: {
-          type: "select",
-          label: "Sticker Border Effect",
-          options: [
-            { label: "None (Clean / Raw Stickers)", value: "none" },
-            { label: "Crisp White Die-Cut Outline", value: "white-diecut" },
-            { label: "Thin White Sticker Edge", value: "thin-white" },
-            { label: "Subtle Wedding Red Outline", value: "red-outline" },
-          ],
-        },
-        shadowStyle: {
-          type: "select",
-          label: "Sticker Shadow Effect",
-          options: [
-            { label: "None (Flat / No Shadow)", value: "none" },
-            { label: "Realistic Sticker Depth Shadow", value: "sticker-depth" },
-            { label: "Soft Gentle Shadow", value: "soft" },
-            { label: "Flat Vintage Shadow", value: "flat" },
-          ],
-        },
+        borderStyle: stickerBorderField,
+        shadowStyle: stickerShadowField,
         tiltStyle: {
           type: "select",
           label: "Sticker Tilt",

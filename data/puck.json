@@ -262,7 +262,7 @@
                       "text": "Julia Boylan",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 200,
+                      "size": 212,
                       "color": "primary",
                       "align": 52,
                       "uppercase": true,
@@ -286,10 +286,10 @@
                       "aspectRatio": "auto",
                       "caption": "",
                       "rotation": "0",
-                      "animation": "float-sway",
-                      "speed": "normal",
+                      "animation": "none",
+                      "speed": "fast",
                       "delay": "0",
-                      "hoverEffect": "lift",
+                      "hoverEffect": "scale",
                       "placement": "inline",
                       "align": "center",
                       "hideOnMobile": false,
@@ -297,7 +297,9 @@
                       "linkUrl": "",
                       "newTab": false,
                       "paddingLeft": -19,
-                      "paddingRight": 0
+                      "paddingRight": 0,
+                      "borderStyle": "thin-white",
+                      "shadowStyle": "soft"
                     }
                   },
                   {
@@ -307,7 +309,7 @@
                       "text": "JONATHAN Mason",
                       "as": "h1",
                       "fontStyle": "pillar",
-                      "size": 200,
+                      "size": 212,
                       "color": "primary",
                       "align": 50,
                       "uppercase": true,
@@ -381,18 +383,134 @@
                 "align": "center",
                 "uppercase": true,
                 "tracking": "widest",
-                "maxWidth": "sm",
-                "marginBottom": "md"
+                "maxWidth": "xs",
+                "marginBottom": "lg"
+              }
+            },
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
+                "id": "AnimatedImageBlock-84dbfe11-f805-43f2-89cf-d838c25f2420",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/redcocktail.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "xs",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "8",
+                "animation": "float-sway",
+                "speed": "slow",
+                "delay": "0",
+                "hoverEffect": "lift",
+                "placement": "inline",
+                "align": "center",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": -60,
+                "paddingRight": -60,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat"
+              }
+            },
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
+                "id": "AnimatedImageBlock-d76d78f5-10c3-4942-b422-ade8ad274691",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/harbourbridge.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "sm",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "0",
+                "animation": "float-sway",
+                "speed": "fast",
+                "delay": "0",
+                "hoverEffect": "lift",
+                "placement": "container-center-right",
+                "align": "center",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": -19,
+                "paddingRight": 0,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat"
+              }
+            },
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
+                "id": "AnimatedImageBlock-fe37d020-f02a-463d-98de-700001eeb77c",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/weddingcake.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "sm",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "0",
+                "animation": "float-sway",
+                "speed": "fast",
+                "delay": "0",
+                "hoverEffect": "wiggle",
+                "placement": "container-center-left",
+                "align": "center",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": 120,
+                "paddingRight": 0,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat"
               }
             }
           ],
           "variant": "standard",
           "maxWidth": "xl",
-          "paddingY": "md",
+          "paddingY": "lg",
           "align": "center",
           "showDivider": false,
           "animate": true,
           "id": "ContainerBlock-25aa19be-8294-454b-9935-81b15e9de140"
+        }
+      },
+      {
+        "type": "AnimatedImageBlock",
+        "props": {
+          "id": "AnimatedImageBlock-71a30344-ba4d-4e0b-bfcb-f85efed94f68",
+          "imageType": "url",
+          "illustration": "cherries",
+          "src": "/images/sushi.png",
+          "alt": "Wedding decoration",
+          "frameStyle": "none",
+          "size": "sm",
+          "aspectRatio": "auto",
+          "caption": "",
+          "rotation": "0",
+          "animation": "float-sway",
+          "speed": "normal",
+          "delay": "0",
+          "hoverEffect": "lift",
+          "placement": "corner-bottom-right",
+          "align": "center",
+          "hideOnMobile": false,
+          "zIndex": "normal",
+          "linkUrl": "",
+          "newTab": false,
+          "paddingLeft": -19,
+          "paddingRight": 0,
+          "borderStyle": "thin-white",
+          "shadowStyle": "flat"
         }
       },
       {
@@ -445,70 +563,67 @@
         }
       },
       {
-        "type": "StickerRibbonBlock",
-        "props": {
-          "stickers": [
-            {
-              "url": "/images/vinosketch.png",
-              "alt": "Vino Glass",
-              "rotation": "-4",
-              "size": "xl"
-            },
-            {
-              "url": "/images/harbourbridge.png",
-              "alt": "Red Cocktail",
-              "rotation": "2",
-              "size": "xl"
-            },
-            {
-              "url": "/images/bordercollie.png",
-              "alt": "Border Collie",
-              "rotation": "2",
-              "size": "xl"
-            },
-            {
-              "url": "/images/martini.png",
-              "alt": "Martini",
-              "rotation": "-2",
-              "size": "xl"
-            },
-            {
-              "url": "/images/doxxie.png",
-              "alt": "Doxxie Pup",
-              "rotation": "-2",
-              "size": "xl"
-            },
-            {
-              "url": "/images/dancingmanwheart.png",
-              "alt": "Fabric Heart",
-              "rotation": "-4",
-              "size": "xl"
-            },
-            {
-              "url": "/images/discoball.png",
-              "alt": "Wedding Cake",
-              "rotation": "4",
-              "size": "xl"
-            }
-          ],
-          "fullBleed": true,
-          "distribution": "space-evenly",
-          "gap": "md",
-          "paddingY": "lg",
-          "maxWidth": "full",
-          "borderStyle": "thin-white",
-          "shadowStyle": "flat",
-          "tiltStyle": "none",
-          "hoverEffect": "wiggle",
-          "baseSize": "sm",
-          "lineDivider": "none",
-          "id": "StickerRibbonBlock-30d3b2cc-0643-417e-959a-673c96c5a32e"
-        }
-      },
-      {
         "type": "ContainerBlock",
         "props": {
           "content": [
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
+                "id": "AnimatedImageBlock-c319c521-7523-472a-889d-e44a4a6cffe3",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/redflowers.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "sm",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "0",
+                "animation": "float-sway",
+                "speed": "normal",
+                "delay": "0",
+                "hoverEffect": "lift",
+                "placement": "corner-bottom-left",
+                "align": "right",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": -36,
+                "paddingRight": -12,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat"
+              }
+            },
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
+                "id": "AnimatedImageBlock-935e7f98-a53f-4f29-a0b0-ebf9ae9e68d9",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/vinosketch.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "xs",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "0",
+                "animation": "float-sway",
+                "speed": "normal",
+                "delay": "0",
+                "hoverEffect": "lift",
+                "placement": "corner-bottom-right",
+                "align": "right",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": -36,
+                "paddingRight": -12,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat"
+              }
+            },
             {
               "type": "HeadingBlock",
               "props": {
@@ -539,7 +654,7 @@
           "id": "calendar-reminder-container",
           "variant": "standard",
           "maxWidth": "xl",
-          "paddingY": "md",
+          "paddingY": "lg",
           "align": "center",
           "showDivider": false,
           "animate": true

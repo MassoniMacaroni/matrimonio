@@ -2,6 +2,11 @@
 /* eslint-disable @next/next/no-img-element */
 
 import React from "react";
+import {
+  getStickerFilterStyle,
+  StickerBorderStyle,
+  StickerShadowStyle,
+} from "@/lib/stickerEffects";
 
 export type StickerItem = {
   url: string;
@@ -22,8 +27,8 @@ export type StickerRibbonBlockProps = {
   maxWidth?: "full" | "6xl" | "7xl";
 
   // Sticker Effects & Appearance
-  borderStyle?: "none" | "white-diecut" | "thin-white" | "red-outline";
-  shadowStyle?: "none" | "sticker-depth" | "soft" | "flat";
+  borderStyle?: StickerBorderStyle;
+  shadowStyle?: StickerShadowStyle;
   tiltStyle?: "none" | "subtle" | "playful" | "per-sticker";
   hoverEffect?: "none" | "scale" | "lift" | "wiggle";
   baseSize?: "xs" | "sm" | "md" | "lg" | "xl";
@@ -95,47 +100,7 @@ export const StickerRibbonBlock: React.FC<StickerRibbonBlockProps> = ({
   lineDivider = "none",
 }) => {
   const safeStickers = stickers && stickers.length > 0 ? stickers : defaultStickers;
-
-  // Filter effect styling
-  const getFilterStyle = (): React.CSSProperties => {
-    const filters: string[] = [];
-
-    if (borderStyle === "white-diecut") {
-      // Multi-drop-shadow creates a crisp white sticker contour around transparent PNG doodles
-      filters.push(
-        "drop-shadow(2px 0 0 #ffffff)",
-        "drop-shadow(-2px 0 0 #ffffff)",
-        "drop-shadow(0 2px 0 #ffffff)",
-        "drop-shadow(0 -2px 0 #ffffff)",
-        "drop-shadow(1.5px 1.5px 0 #ffffff)",
-        "drop-shadow(-1.5px -1.5px 0 #ffffff)"
-      );
-    } else if (borderStyle === "thin-white") {
-      filters.push(
-        "drop-shadow(1px 0 0 #ffffff)",
-        "drop-shadow(-1px 0 0 #ffffff)",
-        "drop-shadow(0 1px 0 #ffffff)",
-        "drop-shadow(0 -1px 0 #ffffff)"
-      );
-    } else if (borderStyle === "red-outline") {
-      filters.push(
-        "drop-shadow(1.5px 0 0 rgba(179,57,45,0.75))",
-        "drop-shadow(-1.5px 0 0 rgba(179,57,45,0.75))",
-        "drop-shadow(0 1.5px 0 rgba(179,57,45,0.75))",
-        "drop-shadow(0 -1.5px 0 rgba(179,57,45,0.75))"
-      );
-    }
-
-    if (shadowStyle === "sticker-depth") {
-      filters.push("drop-shadow(0 4px 8px rgba(74, 40, 36, 0.18))");
-    } else if (shadowStyle === "soft") {
-      filters.push("drop-shadow(0 2px 6px rgba(74, 40, 36, 0.10))");
-    } else if (shadowStyle === "flat") {
-      filters.push("drop-shadow(2px 2px 0 rgba(179, 57, 45, 0.25))");
-    }
-
-    return filters.length > 0 ? { filter: filters.join(" ") } : {};
-  };
+  const filterStyle = getStickerFilterStyle(borderStyle, shadowStyle);
 
   // Rotation tilt per item
   const getRotationClass = (idx: number, explicitRotation?: string) => {
@@ -202,7 +167,6 @@ export const StickerRibbonBlock: React.FC<StickerRibbonBlockProps> = ({
           {safeStickers.map((item, idx) => {
             const rotClass = getRotationClass(idx, item.rotation);
             const sizeClass = sizeMap[item.size || baseSize];
-            const filterStyle = getFilterStyle();
 
             return (
               <div

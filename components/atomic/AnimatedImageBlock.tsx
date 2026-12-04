@@ -6,6 +6,11 @@ import { motion } from "framer-motion";
 import type { TargetAndTransition, Transition } from "framer-motion";
 import { resolveColor } from "@/lib/color";
 import {
+  getStickerFilterStyle,
+  StickerBorderStyle,
+  StickerShadowStyle,
+} from "@/lib/stickerEffects";
+import {
   ReachingHandsIllustration,
   CoupleDoodleIllustration,
   ToastingGlassesIllustration,
@@ -46,6 +51,8 @@ export type AnimatedImageBlockProps = {
 
   // Frame & Presentation
   frameStyle?: "none" | "polaroid" | "stamp" | "card" | "circle" | "washi";
+  borderStyle?: StickerBorderStyle;
+  shadowStyle?: StickerShadowStyle;
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "auto";
   aspectRatio?: "square" | "portrait" | "landscape" | "auto";
   caption?: string;
@@ -132,6 +139,8 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
   src = "",
   alt = "Wedding decorative illustration",
   frameStyle = "none",
+  borderStyle = "none",
+  shadowStyle = "none",
   size = "md",
   aspectRatio = "auto",
   caption = "",
@@ -153,6 +162,8 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
   const baseRot = parseFloat(rotation) || 0;
   const numDelay = parseFloat(delay) || 0;
   const resolvedCaptionColor = captionColor ? resolveColor(captionColor, "rgba(74, 40, 36, 0.9)") : undefined;
+  const filterStyle = getStickerFilterStyle(borderStyle, shadowStyle);
+  const hasStickerEffect = Boolean(filterStyle.filter);
 
   // Speed durations
   const speedDurations = {
@@ -237,8 +248,13 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
         }`}
       >
         <div
-          style={size === "auto" ? undefined : { width: sizeWidths[size] || sizeWidths.md }}
-          className={`${size === "auto" ? "w-auto max-w-full" : ""} flex items-center justify-center overflow-hidden`}
+          style={{
+            ...(size === "auto" ? undefined : { width: sizeWidths[size] || sizeWidths.md }),
+            ...filterStyle,
+          }}
+          className={`${size === "auto" ? "w-auto max-w-full" : ""} flex items-center justify-center ${
+            hasStickerEffect ? "overflow-visible" : "overflow-hidden"
+          }`}
         >
           {renderMedia()}
         </div>
