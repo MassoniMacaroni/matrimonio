@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { getButtonColorVars, resolveColor, withAlpha } from "@/lib/color";
 import {
   ReachingHandsIllustration,
   CoupleDoodleIllustration,
@@ -42,6 +43,11 @@ export type HeroBlockProps = {
     | "pillar"
     | "craze"
     | "chunko";
+  headlineColor?: string;
+  namesColor?: string;
+  textColor?: string;
+  buttonTextColor?: string;
+  buttonBgColor?: string;
 };
 
 const fontStyleClasses: Record<string, string> = {
@@ -69,8 +75,23 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({
   showDivider = true,
   headlineFontStyle = "retro",
   namesFontStyle = "retro",
+  headlineColor,
+  namesColor,
+  textColor,
+  buttonTextColor,
+  buttonBgColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedHeadlineColor = resolveColor(headlineColor, "#b3392d");
+  const resolvedNamesColor = resolveColor(namesColor, "#b3392d");
+  const resolvedDateColor = textColor ? resolveColor(textColor, "#b3392d") : "rgba(179, 57, 45, 0.9)";
+  const resolvedLocationColor = textColor ? withAlpha(resolveColor(textColor, "#b3392d"), 0.75) : "rgba(179, 57, 45, 0.75)";
+  const resolvedWelcomeColor = textColor ? resolveColor(textColor, "rgba(74, 40, 36, 0.9)") : "rgba(74, 40, 36, 0.9)";
+  const heroButtonStyle = getButtonColorVars({
+    textColor: buttonTextColor,
+    backgroundColor: buttonBgColor,
+    variant: "pill-filled",
+  });
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (buttonLink?.startsWith("#")) {
@@ -105,15 +126,16 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({
         transition={{ duration: 0.6 }}
       >
         <div className="flex items-center justify-center gap-2 mb-1">
-          <SparkleCluster />
+          <SparkleCluster color={resolvedHeadlineColor} />
           <h1
+            style={{ color: resolvedHeadlineColor }}
             className={`text-3xl sm:text-4xl md:text-5xl ${
               fontStyleClasses[headlineFontStyle] || fontStyleClasses.retro
-            } tracking-tight text-[#b3392d] uppercase leading-tight`}
+            } tracking-tight uppercase leading-tight`}
           >
             {headline}
           </h1>
-          <SparkleCluster />
+          <SparkleCluster color={resolvedHeadlineColor} />
         </div>
       </motion.div>
 
@@ -134,17 +156,24 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({
         transition={{ duration: 0.6, delay: 0.25 }}
       >
         <h2
+          style={{ color: resolvedNamesColor }}
           className={`text-3xl sm:text-4xl ${
             fontStyleClasses[namesFontStyle] || fontStyleClasses.retro
-          } tracking-normal text-[#b3392d]`}
+          } tracking-normal`}
         >
           {names}
         </h2>
-        <p className="mt-2 text-base sm:text-lg font-serif font-medium tracking-wide text-[#b3392d]/90">
+        <p
+          style={{ color: resolvedDateColor }}
+          className="mt-2 text-base sm:text-lg font-serif font-medium tracking-wide"
+        >
           {dateText}
         </p>
         {locationText && (
-          <p className="mt-1 text-xs sm:text-sm font-sans tracking-[0.2em] uppercase font-semibold text-[#b3392d]/75">
+          <p
+            style={{ color: resolvedLocationColor }}
+            className="mt-1 text-xs sm:text-sm font-sans tracking-[0.2em] uppercase font-semibold"
+          >
             {locationText}
           </p>
         )}
@@ -161,6 +190,7 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({
           <a
             href={buttonLink}
             onClick={handleScroll}
+            style={heroButtonStyle}
             className="btn-wedding-pill cursor-pointer shadow-sm hover:shadow-md"
           >
             {buttonText}
@@ -171,7 +201,8 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({
       {/* Welcome Message Blurb */}
       {welcomeMessage && (
         <motion.div
-          className="max-w-md mx-auto text-xs sm:text-sm leading-relaxed text-[#4a2824]/90 font-serif px-2 mt-4"
+          style={{ color: resolvedWelcomeColor }}
+          className="max-w-md mx-auto text-xs sm:text-sm leading-relaxed font-serif px-2 mt-4"
           initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.45 }}
@@ -189,7 +220,10 @@ export const HeroBlock: React.FC<HeroBlockProps> = ({
           transition={{ duration: 0.6, delay: 0.55 }}
         >
           <CoupleDoodleIllustration />
-          <p className="mt-3 text-xs tracking-[0.25em] uppercase text-[#b3392d]/80 font-medium">
+          <p
+            style={{ color: withAlpha(resolvedNamesColor, 0.8) }}
+            className="mt-3 text-xs tracking-[0.25em] uppercase font-medium"
+          >
             {names}
           </p>
         </motion.div>

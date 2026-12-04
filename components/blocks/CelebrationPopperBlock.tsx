@@ -4,18 +4,25 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { RibbonDivider } from "../decorations/Illustrations";
 import { useConfetti, ConfettiCanvas } from "../decorations/ConfettiCannon";
+import { resolveColor, withAlpha } from "@/lib/color";
 
 export type CelebrationPopperBlockProps = {
   title?: string;
   subtitle?: string;
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
 };
 
 export const CelebrationPopperBlock: React.FC<CelebrationPopperBlockProps> = ({
   title = "celebrate with us",
   subtitle = "save the date & toast the happy couple!",
   showDivider = true,
+  titleColor,
+  textColor,
 }) => {
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = resolveColor(textColor, "#b3392d");
   const { canvasRef, fire } = useConfetti();
   const [popCount, setPopCount] = useState(0);
   const [isPopping, setIsPopping] = useState(false);
@@ -73,12 +80,18 @@ export const CelebrationPopperBlock: React.FC<CelebrationPopperBlockProps> = ({
         className="flex flex-col items-center justify-center"
       >
         {/* Title in chunky lowercase Fraunces */}
-        <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-[#b3392d] lowercase tracking-normal mb-2">
+        <h2
+          style={{ color: resolvedTitleColor }}
+          className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lowercase tracking-normal mb-2"
+        >
           {title}
         </h2>
 
         {subtitle && (
-          <p className="text-xs sm:text-sm font-medium tracking-wide text-[#b3392d]/80 max-w-sm mb-4">
+          <p
+            style={{ color: withAlpha(resolvedTextColor, 0.8) }}
+            className="text-xs sm:text-sm font-medium tracking-wide max-w-sm mb-4"
+          >
             {subtitle}
           </p>
         )}
@@ -222,10 +235,13 @@ export const CelebrationPopperBlock: React.FC<CelebrationPopperBlockProps> = ({
             animate={{ opacity: 1, y: 0 }}
             className="mt-4 space-y-1"
           >
-            <p className="font-display font-bold text-base text-[#b3392d]">
+            <p style={{ color: resolvedTitleColor }} className="font-display font-bold text-base">
               {currentMessage}
             </p>
-            <p className="text-xs tracking-wider uppercase font-semibold text-[#b3392d]/70">
+            <p
+              style={{ color: withAlpha(resolvedTextColor, 0.7) }}
+              className="text-xs tracking-wider uppercase font-semibold"
+            >
               {popCount} {popCount === 1 ? "toast popped" : "toasts popped"} 🎉
             </p>
           </motion.div>

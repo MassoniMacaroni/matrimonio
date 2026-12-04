@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { BanquetTableIllustration, RibbonDivider } from "../decorations/Illustrations";
+import { getButtonColorVars, resolveColor } from "@/lib/color";
 
 export type LocationBlockProps = {
   title?: string;
@@ -12,6 +13,10 @@ export type LocationBlockProps = {
   mapsUrl?: string;
   buttonText?: string;
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
+  buttonTextColor?: string;
+  buttonBgColor?: string;
 };
 
 export const LocationBlock: React.FC<LocationBlockProps> = ({
@@ -22,8 +27,19 @@ export const LocationBlock: React.FC<LocationBlockProps> = ({
   mapsUrl = "https://maps.google.com/?q=The+Rocks+Sydney",
   buttonText = "Google Maps",
   showDivider = true,
+  titleColor,
+  textColor,
+  buttonTextColor,
+  buttonBgColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = resolveColor(textColor, "#b3392d");
+  const buttonStyle = getButtonColorVars({
+    textColor: buttonTextColor,
+    backgroundColor: buttonBgColor,
+    variant: "pill-filled",
+  });
 
   return (
     <section className="py-6 px-4 text-center max-w-xl mx-auto">
@@ -35,7 +51,10 @@ export const LocationBlock: React.FC<LocationBlockProps> = ({
         className="flex flex-col items-center justify-center"
       >
         {/* Script title: Location */}
-        <h3 className="font-script text-4xl sm:text-5xl text-[#b3392d] tracking-wide mb-3">
+        <h3
+          style={{ color: resolvedTitleColor }}
+          className="font-script text-4xl sm:text-5xl tracking-wide mb-3"
+        >
           {title}
         </h3>
 
@@ -45,7 +64,7 @@ export const LocationBlock: React.FC<LocationBlockProps> = ({
         </div>
 
         {/* Venues & Area */}
-        <div className="mt-4 mb-5 space-y-1 text-[#b3392d]">
+        <div style={{ color: resolvedTextColor }} className="mt-4 mb-5 space-y-1">
           <p className="text-base sm:text-lg font-serif font-bold tracking-wide">
             {areaText}
           </p>
@@ -68,6 +87,7 @@ export const LocationBlock: React.FC<LocationBlockProps> = ({
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
+              style={buttonStyle}
               className="btn-wedding-pill text-xs uppercase tracking-wider"
             >
               {buttonText}

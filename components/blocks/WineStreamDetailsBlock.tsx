@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { RibbonDivider } from "../decorations/Illustrations";
+import { resolveColor, withAlpha } from "@/lib/color";
 
 export type DetailItem = {
   heading: string;
@@ -21,6 +22,8 @@ export type WineStreamDetailsBlockProps = {
   item4Heading?: string;
   item4Body?: string;
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
 };
 
 export const WineStreamDetailsBlock: React.FC<WineStreamDetailsBlockProps> = ({
@@ -35,8 +38,15 @@ export const WineStreamDetailsBlock: React.FC<WineStreamDetailsBlockProps> = ({
   item4Heading = "who to contact",
   item4Body = "Have questions in the meantime? Reach us anytime at hello@julesnjon.com",
   showDivider = true,
+  titleColor,
+  textColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedSubtitleColor = textColor
+    ? resolveColor(textColor, "#4a2824")
+    : withAlpha("#b3392d", 0.8);
+  const resolvedBodyColor = resolveColor(textColor, "#4a2824");
 
   const items = [
     { heading: item1Heading, body: item1Body },
@@ -197,11 +207,17 @@ export const WineStreamDetailsBlock: React.FC<WineStreamDetailsBlockProps> = ({
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-[#b3392d] lowercase tracking-normal leading-tight">
+        <h2
+          style={{ color: resolvedTitleColor }}
+          className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lowercase tracking-normal leading-tight"
+        >
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-2 text-xs sm:text-sm font-medium tracking-[0.15em] uppercase text-[#b3392d]/80">
+          <p
+            style={{ color: resolvedSubtitleColor }}
+            className="mt-2 text-xs sm:text-sm font-medium tracking-[0.15em] uppercase"
+          >
             {subtitle}
           </p>
         )}
@@ -257,11 +273,17 @@ export const WineStreamDetailsBlock: React.FC<WineStreamDetailsBlockProps> = ({
               className="max-w-md mx-auto px-4"
             >
               {/* Item heading in lowercase chunky retro font (just like reference image) */}
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#b3392d] lowercase tracking-normal mb-2">
+              <h3
+                style={{ color: resolvedTitleColor }}
+                className="font-display font-extrabold text-2xl sm:text-3xl lowercase tracking-normal mb-2"
+              >
                 {item.heading}
               </h3>
               {/* Item body text in warm elegant font */}
-              <p className="text-sm sm:text-base font-serif text-[#4a2824] leading-relaxed max-w-sm mx-auto">
+              <p
+                style={{ color: resolvedBodyColor }}
+                className="text-sm sm:text-base font-serif leading-relaxed max-w-sm mx-auto"
+              >
                 {item.body}
               </p>
             </motion.div>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { getResponsiveFontSize, resolveFontSizePx } from "@/lib/fontSize";
+import { resolveColor } from "@/lib/color";
 
 export type TextBlockProps = {
   content?: string;
@@ -17,7 +18,7 @@ export type TextBlockProps = {
     | "craze"
     | "chunko";
   size?: number | string;
-  color?: "body" | "primary" | "muted";
+  color?: string;
   align?: "center" | "left" | "right";
   uppercase?: boolean;
   tracking?: "normal" | "wide" | "widest";
@@ -36,12 +37,6 @@ const fontStyleClasses: Record<string, string> = {
   pillar: "font-pillar tracking-wide",
   craze: "font-craze tracking-wider",
   chunko: "font-chunko tracking-normal",
-};
-
-const colorClasses = {
-  body: "text-[#4a2824]/90",
-  primary: "text-[#b3392d]",
-  muted: "text-[#b3392d]/75",
 };
 
 const alignClasses = {
@@ -84,17 +79,18 @@ export const TextBlock: React.FC<TextBlockProps> = ({
   if (!content) return null;
 
   const fontSizePx = resolveFontSizePx(size, 16);
+  const resolvedColor = resolveColor(color, "rgba(74, 40, 36, 0.9)", {
+    body: "rgba(74, 40, 36, 0.9)",
+  });
 
   return (
     <p
-      style={{ fontSize: getResponsiveFontSize(fontSizePx) }}
+      style={{ fontSize: getResponsiveFontSize(fontSizePx), color: resolvedColor }}
       className={`leading-relaxed ${fontStyleClasses[fontStyle] || fontStyleClasses.serif} ${
-        colorClasses[color] || colorClasses.body
-      } ${alignClasses[align] || alignClasses.center} ${
-        trackingClasses[tracking] || trackingClasses.normal
-      } ${maxWidthClasses[maxWidth] || maxWidthClasses.sm} ${
-        mbClasses[marginBottom] || mbClasses.sm
-      } ${uppercase ? "uppercase" : ""}`}
+        alignClasses[align] || alignClasses.center
+      } ${trackingClasses[tracking] || trackingClasses.normal} ${
+        maxWidthClasses[maxWidth] || maxWidthClasses.sm
+      } ${mbClasses[marginBottom] || mbClasses.sm} ${uppercase ? "uppercase" : ""}`}
     >
       {content}
     </p>

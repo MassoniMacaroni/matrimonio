@@ -4,6 +4,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import type { TargetAndTransition, Transition } from "framer-motion";
+import { resolveColor } from "@/lib/color";
 import {
   ReachingHandsIllustration,
   CoupleDoodleIllustration,
@@ -48,6 +49,7 @@ export type AnimatedImageBlockProps = {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "auto";
   aspectRatio?: "square" | "portrait" | "landscape" | "auto";
   caption?: string;
+  captionColor?: string;
   rotation?: "-12" | "-8" | "-4" | "-2" | "0" | "2" | "4" | "8" | "12";
 
   // Animation
@@ -133,6 +135,7 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
   size = "md",
   aspectRatio = "auto",
   caption = "",
+  captionColor,
   rotation = "0",
   animation = "float-sway",
   speed = "normal",
@@ -149,6 +152,7 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
 }) => {
   const baseRot = parseFloat(rotation) || 0;
   const numDelay = parseFloat(delay) || 0;
+  const resolvedCaptionColor = captionColor ? resolveColor(captionColor, "rgba(74, 40, 36, 0.9)") : undefined;
 
   // Speed durations
   const speedDurations = {
@@ -240,14 +244,20 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
         </div>
 
         {caption && (frameStyle === "polaroid" || frameStyle === "card" || frameStyle === "stamp") && (
-          <p className="mt-2 text-xs font-serif text-[#4a2824]/90 tracking-tight select-none">
+          <p
+            style={resolvedCaptionColor ? { color: resolvedCaptionColor } : undefined}
+            className="mt-2 text-xs font-serif text-[#4a2824]/90 tracking-tight select-none"
+          >
             {caption}
           </p>
         )}
       </div>
 
       {caption && frameStyle !== "polaroid" && frameStyle !== "card" && frameStyle !== "stamp" && (
-        <p className="mt-1.5 text-xs font-sans text-[#4a2824]/80 tracking-wide text-center select-none">
+        <p
+          style={resolvedCaptionColor ? { color: resolvedCaptionColor } : undefined}
+          className="mt-1.5 text-xs font-sans text-[#4a2824]/80 tracking-wide text-center select-none"
+        >
           {caption}
         </p>
       )}

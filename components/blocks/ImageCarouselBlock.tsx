@@ -3,6 +3,7 @@
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { RibbonDivider } from "../decorations/Illustrations";
+import { resolveColor } from "@/lib/color";
 
 export type CarouselImageItem = {
   url: string;
@@ -36,6 +37,8 @@ export type ImageCarouselBlockProps = {
   gap?: "none" | "sm" | "md" | "lg";
   subtleTilt?: boolean;
   showDivider?: boolean;
+  titleColor?: string;
+  subtitleColor?: string;
 };
 
 export const defaultCarouselImages: CarouselImageItem[] = [
@@ -153,7 +156,11 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
   gap = "md",
   subtleTilt = true,
   showDivider = true,
+  titleColor,
+  subtitleColor,
 }) => {
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedSubtitleColor = resolveColor(subtitleColor, "rgba(74, 40, 36, 0.8)");
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -377,12 +384,18 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
       {showTitle && (
         <div className="max-w-xl mx-auto text-center px-4 mb-6 sm:mb-8">
           {title && (
-            <h3 className="font-script text-4xl sm:text-5xl text-[#b3392d] tracking-wide mb-2 drop-shadow-xs">
+            <h3
+              style={{ color: resolvedTitleColor }}
+              className="font-script text-4xl sm:text-5xl tracking-wide mb-2 drop-shadow-xs"
+            >
               {title}
             </h3>
           )}
           {subtitle && (
-            <p className="font-serif italic text-sm sm:text-base text-[#4a2824]/80">
+            <p
+              style={{ color: resolvedSubtitleColor }}
+              className="font-serif italic text-sm sm:text-base"
+            >
               {subtitle}
             </p>
           )}
@@ -504,12 +517,18 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
                     {(img.caption || img.subcaption) && (
                       <div className="pt-3 text-center w-full px-1">
                         {img.caption && (
-                          <div className="font-script text-xl sm:text-2xl text-[#b3392d] leading-none mb-0.5">
+                          <div
+                            style={{ color: resolvedTitleColor }}
+                            className="font-script text-xl sm:text-2xl leading-none mb-0.5"
+                          >
                             {img.caption}
                           </div>
                         )}
                         {img.subcaption && (
-                          <div className="font-serif italic text-2xs sm:text-xs text-[#4a2824]/70">
+                          <div
+                            style={{ color: resolvedSubtitleColor }}
+                            className="font-serif italic text-2xs sm:text-xs"
+                          >
                             {img.subcaption}
                           </div>
                         )}
@@ -539,11 +558,17 @@ export const ImageCarouselBlock: React.FC<ImageCarouselBlockProps> = ({
                     </div>
                     {img.caption && (
                       <div className="pt-2 px-1 text-center">
-                        <span className="font-serif font-medium text-xs sm:text-sm text-[#b3392d]">
+                        <span
+                          style={{ color: resolvedTitleColor }}
+                          className="font-serif font-medium text-xs sm:text-sm"
+                        >
                           {img.caption}
                         </span>
                         {img.subcaption && (
-                          <p className="text-2xs text-[#4a2824]/60 font-sans">
+                          <p
+                            style={{ color: resolvedSubtitleColor }}
+                            className="text-2xs font-sans"
+                          >
                             {img.subcaption}
                           </p>
                         )}

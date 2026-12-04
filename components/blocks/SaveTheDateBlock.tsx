@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { LeafFlourish, RibbonDivider } from "../decorations/Illustrations";
+import { resolveColor, withAlpha } from "@/lib/color";
 
 export type SaveTheDateBlockProps = {
   title?: string;
@@ -20,6 +21,8 @@ export type SaveTheDateBlockProps = {
     | "craze"
     | "chunko";
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
 };
 
 const titleFontClasses: Record<string, string> = {
@@ -41,8 +44,12 @@ export const SaveTheDateBlock: React.FC<SaveTheDateBlockProps> = ({
   timeNote = "Formal invitation & details to follow",
   fontStyle = "retro",
   showDivider = false,
+  titleColor,
+  textColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = resolveColor(textColor, "#b3392d");
 
   // Create a 5-day span around the target day, e.g. [16, 17, 18, 19, 20]
   const days = [targetDay - 2, targetDay - 1, targetDay, targetDay + 1, targetDay + 2];
@@ -58,26 +65,33 @@ export const SaveTheDateBlock: React.FC<SaveTheDateBlockProps> = ({
       >
         {/* Title */}
         <h3
+          style={{ color: resolvedTitleColor }}
           className={`${
             titleFontClasses[fontStyle] || titleFontClasses.retro
-          } text-[#b3392d] mb-2`}
+          } mb-2`}
         >
           {title}
         </h3>
 
         {/* Month & Year */}
-        <p className="text-sm sm:text-base font-medium tracking-[0.15em] text-[#b3392d] uppercase mb-4">
+        <p
+          style={{ color: resolvedTextColor }}
+          className="text-sm sm:text-base font-medium tracking-[0.15em] uppercase mb-4"
+        >
           {monthYearText}
         </p>
 
         {/* Calendar days row with heart */}
         <div className="relative flex items-center justify-center gap-3 sm:gap-6 my-2">
           {/* Left Leaf */}
-          <div className="hidden xs:block sm:block text-[#b3392d]">
-            <LeafFlourish flip />
+          <div className="hidden xs:block sm:block" style={{ color: resolvedTextColor }}>
+            <LeafFlourish flip color={resolvedTextColor} />
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-5 text-xl sm:text-2xl font-serif font-bold text-[#b3392d]">
+          <div
+            style={{ color: resolvedTextColor }}
+            className="flex items-center gap-3 sm:gap-5 text-xl sm:text-2xl font-serif font-bold"
+          >
             {days.map((day) => {
               const isTarget = day === targetDay;
               if (isTarget) {
@@ -95,7 +109,7 @@ export const SaveTheDateBlock: React.FC<SaveTheDateBlockProps> = ({
                     >
                       <path
                         d="M20 35 C 10 27, 2 20, 2 12 C 2 6, 7 2, 13 2 C 16.5 2, 19 4, 20 6 C 21 4, 23.5 2, 27 2 C 33 2, 38 6, 38 12 C 38 20, 30 27, 20 35 Z"
-                        fill="#b3392d"
+                        fill={resolvedTextColor}
                       />
                     </svg>
                     <span className="relative z-10 text-white font-sans font-bold text-lg sm:text-xl pb-1">
@@ -113,14 +127,17 @@ export const SaveTheDateBlock: React.FC<SaveTheDateBlockProps> = ({
           </div>
 
           {/* Right Leaf */}
-          <div className="hidden xs:block sm:block text-[#b3392d]">
-            <LeafFlourish />
+          <div className="hidden xs:block sm:block" style={{ color: resolvedTextColor }}>
+            <LeafFlourish color={resolvedTextColor} />
           </div>
         </div>
 
         {/* Time or Note */}
         {timeNote && (
-          <p className="mt-3 text-xs sm:text-sm font-medium text-[#b3392d]/80 tracking-wider">
+          <p
+            style={{ color: withAlpha(resolvedTextColor, 0.8) }}
+            className="mt-3 text-xs sm:text-sm font-medium tracking-wider"
+          >
             {timeNote}
           </p>
         )}

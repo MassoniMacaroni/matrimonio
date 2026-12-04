@@ -38,46 +38,50 @@ export const RibbonDivider: React.FC<{ className?: string }> = ({ className = ""
 );
 
 // Botanical olive leaf flourish (for countdown & save the date)
-export const LeafFlourish: React.FC<{ flip?: boolean; className?: string }> = ({
+export const LeafFlourish: React.FC<{ flip?: boolean; className?: string; color?: string }> = ({
   flip = false,
   className = "",
-}) => (
-  <svg
-    viewBox="0 0 48 54"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={`w-7 h-8 sm:w-8 sm:h-9 ${flip ? "-scale-x-100" : ""} ${className}`}
-  >
-    <path
-      d="M12 48 C 18 36, 24 22, 38 8"
-      stroke={STROKE_COLOR}
-      strokeWidth="1.6"
-      strokeLinecap="round"
-    />
-    {/* Leaves */}
-    <path
-      d="M22 34 C 20 26, 12 28, 14 36 C 16 40, 22 38, 22 34 Z"
-      stroke={STROKE_COLOR}
-      strokeWidth="1.3"
-      fill={STROKE_COLOR}
-      fillOpacity="0.12"
-    />
-    <path
-      d="M28 24 C 34 18, 42 22, 38 28 C 34 32, 28 28, 28 24 Z"
-      stroke={STROKE_COLOR}
-      strokeWidth="1.3"
-      fill={STROKE_COLOR}
-      fillOpacity="0.12"
-    />
-    <path
-      d="M36 10 C 44 4, 46 12, 40 16 C 36 18, 34 14, 36 10 Z"
-      stroke={STROKE_COLOR}
-      strokeWidth="1.3"
-      fill={STROKE_COLOR}
-      fillOpacity="0.12"
-    />
-  </svg>
-);
+  color,
+}) => {
+  const strokeColor = color || STROKE_COLOR;
+  return (
+    <svg
+      viewBox="0 0 48 54"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`w-7 h-8 sm:w-8 sm:h-9 ${flip ? "-scale-x-100" : ""} ${className}`}
+    >
+      <path
+        d="M12 48 C 18 36, 24 22, 38 8"
+        stroke={strokeColor}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      {/* Leaves */}
+      <path
+        d="M22 34 C 20 26, 12 28, 14 36 C 16 40, 22 38, 22 34 Z"
+        stroke={strokeColor}
+        strokeWidth="1.3"
+        fill={strokeColor}
+        fillOpacity="0.12"
+      />
+      <path
+        d="M28 24 C 34 18, 42 22, 38 28 C 34 32, 28 28, 28 24 Z"
+        stroke={strokeColor}
+        strokeWidth="1.3"
+        fill={strokeColor}
+        fillOpacity="0.12"
+      />
+      <path
+        d="M36 10 C 44 4, 46 12, 40 16 C 36 18, 34 14, 36 10 Z"
+        stroke={strokeColor}
+        strokeWidth="1.3"
+        fill={strokeColor}
+        fillOpacity="0.12"
+      />
+    </svg>
+  );
+};
 
 // Reaching Hands illustration
 export const ReachingHandsIllustration: React.FC<{ className?: string }> = ({
@@ -1022,8 +1026,14 @@ export const TwinCherriesIllustration: React.FC<{ className?: string }> = ({
 );
 
 // Sparkle Burst / Twinkle star cluster
-export const SparkleCluster: React.FC<{ className?: string }> = ({ className = "" }) => (
-  <span className={`inline-flex items-center gap-1 text-[#b3392d] select-none ${className}`}>
+export const SparkleCluster: React.FC<{ className?: string; color?: string }> = ({
+  className = "",
+  color,
+}) => (
+  <span
+    style={color ? { color } : undefined}
+    className={`inline-flex items-center gap-1 text-[#b3392d] select-none ${className}`}
+  >
     <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 fill-current">
       <path d="M12 2 L 13.5 9 L 20 12 L 13.5 15 L 12 22 L 10.5 15 L 4 12 L 10.5 9 Z" />
     </svg>

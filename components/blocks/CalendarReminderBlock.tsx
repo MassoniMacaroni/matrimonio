@@ -4,6 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { VintageSaveTheDateStamp, RibbonDivider } from "../decorations/Illustrations";
 import { buildCalendarLinks } from "@/lib/calendar";
+import { getButtonColorVars, resolveColor, withAlpha } from "@/lib/color";
 
 export type CalendarReminderBlockProps = {
   title?: string;
@@ -13,6 +14,10 @@ export type CalendarReminderBlockProps = {
   eventLocation?: string;
   eventDetails?: string;
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
+  buttonTextColor?: string;
+  buttonBgColor?: string;
 };
 
 export const CalendarReminderBlock: React.FC<CalendarReminderBlockProps> = ({
@@ -23,8 +28,25 @@ export const CalendarReminderBlock: React.FC<CalendarReminderBlockProps> = ({
   eventLocation = "The Rocks, Sydney NSW, Australia",
   eventDetails = "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
   showDivider = false,
+  titleColor,
+  textColor,
+  buttonTextColor,
+  buttonBgColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedSubtitleColor = textColor
+    ? resolveColor(textColor, "rgba(179, 57, 45, 0.8)")
+    : withAlpha("#b3392d", 0.8);
+  const primaryButtonStyle = getButtonColorVars({
+    textColor: buttonTextColor,
+    backgroundColor: buttonBgColor,
+    variant: "pill-filled",
+  });
+  const secondaryButtonStyle = getButtonColorVars({
+    textColor: buttonBgColor,
+    variant: "pill-outline",
+  });
 
   const { googleCalendarUrl, icsDownloadUrl } = buildCalendarLinks({
     eventName,
@@ -48,12 +70,18 @@ export const CalendarReminderBlock: React.FC<CalendarReminderBlockProps> = ({
         </div>
 
         {/* Title in chunky lowercase Fraunces font */}
-        <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#b3392d] lowercase tracking-normal mb-2">
+        <h2
+          style={{ color: resolvedTitleColor }}
+          className="font-display font-extrabold text-3xl sm:text-4xl lowercase tracking-normal mb-2"
+        >
           {title}
         </h2>
 
         {subtitle && (
-          <p className="text-xs sm:text-sm font-medium tracking-wide text-[#b3392d]/80 max-w-sm mb-6">
+          <p
+            style={{ color: resolvedSubtitleColor }}
+            className="text-xs sm:text-sm font-medium tracking-wide max-w-sm mb-6"
+          >
             {subtitle}
           </p>
         )}
@@ -64,6 +92,7 @@ export const CalendarReminderBlock: React.FC<CalendarReminderBlockProps> = ({
             href={googleCalendarUrl}
             target="_blank"
             rel="noopener noreferrer"
+            style={primaryButtonStyle}
             className="btn-wedding-pill text-xs sm:text-sm px-5 py-2.5"
           >
             <svg
@@ -79,7 +108,10 @@ export const CalendarReminderBlock: React.FC<CalendarReminderBlockProps> = ({
           <a
             href={icsDownloadUrl}
             download="jules-and-jon-save-the-date.ics"
-            className="inline-flex items-center justify-center gap-2 border border-[#b3392d] text-[#b3392d] bg-transparent hover:bg-[#b3392d]/10 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all"
+            style={secondaryButtonStyle}
+            className={`inline-flex items-center justify-center gap-2 border ${
+              buttonBgColor ? "" : "border-[#b3392d] text-[#b3392d] hover:bg-[#b3392d]/10"
+            } bg-transparent px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all`}
           >
             <svg
               className="w-4 h-4 mr-1 stroke-current fill-none"

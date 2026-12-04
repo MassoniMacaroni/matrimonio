@@ -2,6 +2,7 @@ import type { Config } from "@puckeditor/core";
 import { FontSizeField } from "./components/puck/FontSizeField";
 import { AlignmentField } from "./components/puck/AlignmentField";
 import { PaddingField } from "./components/puck/PaddingField";
+import { ColorPickerField } from "./components/puck/ColorPickerField";
 
 // Atomic Building Blocks
 import { ContainerBlock, ContainerBlockProps } from "./components/atomic/ContainerBlock";
@@ -95,6 +96,43 @@ export const fontStyleOptions = [
   { label: "Craze", value: "craze" },
   { label: "Chunko Bold", value: "chunko" },
 ];
+
+const colorField = (
+  label: string,
+  options?: {
+    defaultColor?: string;
+    legacyOverrides?: Record<string, string>;
+    allowAlpha?: boolean;
+    allowTransparent?: boolean;
+    placeholder?: string;
+  }
+) => ({
+  type: "custom" as const,
+  label,
+  render: ({
+    field,
+    name,
+    value,
+    onChange,
+  }: {
+    field: { label?: string };
+    name: string;
+    value: string | undefined;
+    onChange: (value: string) => void;
+  }) => (
+    <ColorPickerField
+      field={field}
+      name={name}
+      value={value}
+      onChange={onChange}
+      defaultColor={options?.defaultColor}
+      legacyOverrides={options?.legacyOverrides}
+      allowAlpha={options?.allowAlpha}
+      allowTransparent={options?.allowTransparent}
+      placeholder={options?.placeholder}
+    />
+  ),
+});
 
 export const config: Config<Props> = {
   categories: {
@@ -405,15 +443,7 @@ export const config: Config<Props> = {
             />
           ),
         },
-        color: {
-          type: "select",
-          label: "Color",
-          options: [
-            { label: "Terracotta Red (#b3392d)", value: "primary" },
-            { label: "Dark Chocolate (#4a2824)", value: "body" },
-            { label: "Muted Terracotta", value: "muted" },
-          ],
-        },
+        color: colorField("Font Color", { defaultColor: "#b3392d" }),
         align: {
           type: "custom",
           label: "Alignment",
@@ -495,7 +525,7 @@ export const config: Config<Props> = {
         as: "h2",
         fontStyle: "retro",
         size: 36,
-        color: "primary",
+        color: "#b3392d",
         align: 50,
         offsetX: 0,
         uppercase: false,
@@ -532,15 +562,10 @@ export const config: Config<Props> = {
             />
           ),
         },
-        color: {
-          type: "select",
-          label: "Color",
-          options: [
-            { label: "Dark Chocolate (#4a2824)", value: "body" },
-            { label: "Terracotta Red (#b3392d)", value: "primary" },
-            { label: "Muted Terracotta", value: "muted" },
-          ],
-        },
+        color: colorField("Font Color", {
+          defaultColor: "rgba(74, 40, 36, 0.9)",
+          legacyOverrides: { body: "rgba(74, 40, 36, 0.9)" },
+        }),
         align: {
           type: "select",
           label: "Alignment",
@@ -592,7 +617,7 @@ export const config: Config<Props> = {
         content: "Save our date on your calendar. Formal invitations & RSVP to follow.",
         fontStyle: "serif",
         size: 16,
-        color: "body",
+        color: "rgba(74, 40, 36, 0.9)",
         align: "center",
         uppercase: false,
         tracking: "normal",
@@ -717,6 +742,9 @@ export const config: Config<Props> = {
           ],
         },
         caption: { type: "text", label: "Caption Text (Optional)" },
+        captionColor: colorField("Caption Font Color", {
+          defaultColor: "rgba(74, 40, 36, 0.9)",
+        }),
         rotation: {
           type: "select",
           label: "Base Tilt Angle",
@@ -972,6 +1000,15 @@ export const config: Config<Props> = {
             />
           ),
         },
+        textColor: colorField("Font Color", {
+          defaultColor: "#ffffff",
+          placeholder: "Auto by variant",
+        }),
+        backgroundColor: colorField("Button Background Color", {
+          defaultColor: "#b3392d",
+          allowTransparent: true,
+          placeholder: "Auto by variant",
+        }),
       },
       defaultProps: {
         label: "Click Here",
@@ -979,6 +1016,8 @@ export const config: Config<Props> = {
         variant: "pill-filled",
         fontStyle: "sans",
         size: 14,
+        textColor: "",
+        backgroundColor: "",
         icon: "none",
         download: "",
         align: "center",
@@ -1023,6 +1062,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        color: colorField("Font & Accent Color", { defaultColor: "#b3392d" }),
+        heartTextColor: colorField("Heart Day Font Color", { defaultColor: "#ffffff" }),
       },
       defaultProps: {
         targetDay: 18,
@@ -1038,6 +1079,15 @@ export const config: Config<Props> = {
         eventDate: { type: "text", label: "Event Date (YYYYMMDD)" },
         eventLocation: { type: "text", label: "Event Location" },
         eventDetails: { type: "textarea", label: "Event Details / Description" },
+        primaryTextColor: colorField("Google Button Font Color", { defaultColor: "#ffffff" }),
+        primaryBgColor: colorField("Google Button Background", { defaultColor: "#b3392d" }),
+        secondaryTextColor: colorField("iCal Button Font & Border Color", {
+          defaultColor: "#b3392d",
+        }),
+        secondaryBgColor: colorField("iCal Button Background", {
+          defaultColor: "transparent",
+          allowTransparent: true,
+        }),
       },
       defaultProps: {
         eventName: "Jules & Jon Wedding",
@@ -1059,6 +1109,7 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        color: colorField("Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         targetDate: "2027-09-18T15:00:00",
@@ -1115,6 +1166,11 @@ export const config: Config<Props> = {
           label: "Names Font Style",
           options: fontStyleOptions,
         },
+        headlineColor: colorField("Headline Font Color", { defaultColor: "#b3392d" }),
+        namesColor: colorField("Names Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Body & Details Font Color", { defaultColor: "#4a2824" }),
+        buttonTextColor: colorField("Button Font Color", { defaultColor: "#ffffff" }),
+        buttonBgColor: colorField("Button Background Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         headline: "SAVE THE DATE",
@@ -1153,6 +1209,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Body & Calendar Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "save the date",
@@ -1174,6 +1232,8 @@ export const config: Config<Props> = {
           options: fontStyleOptions,
         },
         targetDate: { type: "text", label: "Target ISO Date" },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Timer Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "counting the days",
@@ -1203,6 +1263,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title & Headings Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Body Font Color", { defaultColor: "#4a2824" }),
       },
       defaultProps: {
         title: "the details",
@@ -1233,6 +1295,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Subtitle Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "celebrate with us",
@@ -1258,6 +1322,10 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Subtitle Font Color", { defaultColor: "#b3392d" }),
+        buttonTextColor: colorField("Button Font Color", { defaultColor: "#ffffff" }),
+        buttonBgColor: colorField("Button Background Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "mark your calendar",
@@ -1288,6 +1356,10 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Venue Details Font Color", { defaultColor: "#b3392d" }),
+        buttonTextColor: colorField("Button Font Color", { defaultColor: "#ffffff" }),
+        buttonBgColor: colorField("Button Background Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "Location",
@@ -1313,6 +1385,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Events Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "Wedding Timeline",
@@ -1337,6 +1411,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Body Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "Wedding Details",
@@ -1364,6 +1440,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Body Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "Attire Guide",
@@ -1389,6 +1467,10 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Message Font Color", { defaultColor: "#b3392d" }),
+        buttonTextColor: colorField("Button Font Color", { defaultColor: "#ffffff" }),
+        buttonBgColor: colorField("Button Background Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "Wedding Gift",
@@ -1413,6 +1495,8 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Story Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         title: "Love Story",
@@ -1436,6 +1520,10 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("RSVP Title Font Color", { defaultColor: "#b3392d" }),
+        textColor: colorField("Deadline & Note Font Color", { defaultColor: "#b3392d" }),
+        buttonTextColor: colorField("Button Font Color", { defaultColor: "#ffffff" }),
+        buttonBgColor: colorField("Button Background Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         deadlineText: "Kindly RSVP by July 18th, 2027",
@@ -1452,6 +1540,8 @@ export const config: Config<Props> = {
         message: { type: "textarea", label: "Message" },
         signature: { type: "text", label: "Signature" },
         domain: { type: "text", label: "Domain" },
+        textColor: colorField("Message Font Color", { defaultColor: "rgba(74, 40, 36, 0.9)" }),
+        signatureColor: colorField("Signature & Domain Font Color", { defaultColor: "#b3392d" }),
       },
       defaultProps: {
         message:
@@ -1474,6 +1564,10 @@ export const config: Config<Props> = {
             { label: "No", value: false },
           ],
         },
+        titleColor: colorField("Title & Caption Font Color", { defaultColor: "#b3392d" }),
+        subtitleColor: colorField("Subtitle & Subcaption Font Color", {
+          defaultColor: "rgba(74, 40, 36, 0.8)",
+        }),
         fullBleed: {
           type: "radio",
           label: "Layout Width",

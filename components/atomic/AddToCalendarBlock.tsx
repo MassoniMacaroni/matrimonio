@@ -2,12 +2,17 @@
 
 import React from "react";
 import { buildCalendarLinks } from "@/lib/calendar";
+import { getButtonColorVars } from "@/lib/color";
 
 export type AddToCalendarBlockProps = {
   eventName?: string;
   eventDate?: string;
   eventLocation?: string;
   eventDetails?: string;
+  primaryTextColor?: string;
+  primaryBgColor?: string;
+  secondaryTextColor?: string;
+  secondaryBgColor?: string;
 };
 
 export const AddToCalendarBlock: React.FC<AddToCalendarBlockProps> = ({
@@ -15,6 +20,10 @@ export const AddToCalendarBlock: React.FC<AddToCalendarBlockProps> = ({
   eventDate = "20270918",
   eventLocation = "The Rocks, Sydney NSW, Australia",
   eventDetails = "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
+  primaryTextColor,
+  primaryBgColor,
+  secondaryTextColor,
+  secondaryBgColor,
 }) => {
   const { googleCalendarUrl, icsDownloadUrl } = buildCalendarLinks({
     eventName,
@@ -23,13 +32,35 @@ export const AddToCalendarBlock: React.FC<AddToCalendarBlockProps> = ({
     eventDetails,
   });
 
+  const primaryButtonStyle = getButtonColorVars({
+    textColor: primaryTextColor,
+    backgroundColor: primaryBgColor,
+    variant: "pill-filled",
+  });
+
+  const secondaryButtonStyle = getButtonColorVars({
+    textColor: secondaryTextColor,
+    backgroundColor: secondaryBgColor,
+    variant: "pill-outline",
+  });
+
+  const hasCustomPrimaryBg =
+    typeof primaryBgColor === "string" && primaryBgColor.trim().length > 0;
+  const hasCustomSecondaryText =
+    typeof secondaryTextColor === "string" && secondaryTextColor.trim().length > 0;
+  const hasCustomSecondaryBg =
+    typeof secondaryBgColor === "string" && secondaryBgColor.trim().length > 0;
+
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 my-3">
       <a
         href={googleCalendarUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-wedding-pill text-xs sm:text-sm px-5 py-2.5 inline-flex items-center justify-center shadow-xs hover:shadow-md cursor-pointer"
+        style={primaryButtonStyle}
+        className={`btn-wedding-pill text-xs sm:text-sm px-5 py-2.5 inline-flex items-center justify-center shadow-xs hover:shadow-md cursor-pointer${
+          hasCustomPrimaryBg ? " hover:brightness-90" : ""
+        }`}
       >
         <svg
           className="w-4 h-4 mr-1.5 fill-current shrink-0"
@@ -44,7 +75,16 @@ export const AddToCalendarBlock: React.FC<AddToCalendarBlockProps> = ({
       <a
         href={icsDownloadUrl}
         download="jules-and-jon-save-the-date.ics"
-        className="inline-flex items-center justify-center gap-2 border border-[#b3392d] text-[#b3392d] bg-transparent hover:bg-[#b3392d]/10 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-xs cursor-pointer"
+        style={secondaryButtonStyle}
+        className={`inline-flex items-center justify-center gap-2 border ${
+          hasCustomSecondaryText ? "" : "border-[#b3392d] text-[#b3392d]"
+        } ${
+          hasCustomSecondaryBg
+            ? "hover:brightness-95"
+            : hasCustomSecondaryText
+            ? "bg-transparent hover:opacity-80"
+            : "bg-transparent hover:bg-[#b3392d]/10"
+        } px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-xs cursor-pointer`}
       >
         <svg
           className="w-4 h-4 mr-1 stroke-current fill-none shrink-0"

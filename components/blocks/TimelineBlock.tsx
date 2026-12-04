@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { RibbonDivider } from "../decorations/Illustrations";
+import { resolveColor, withAlpha } from "@/lib/color";
 
 const STROKE_COLOR = "#b3392d";
 
@@ -18,6 +19,8 @@ export type TimelineBlockProps = {
   subtitle?: string;
   events?: TimelineEvent[];
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
 };
 
 const TimelineIcon: React.FC<{ type: string }> = ({ type }) => {
@@ -115,8 +118,12 @@ export const TimelineBlock: React.FC<TimelineBlockProps> = ({
   subtitle = "Schedule & timings will be updated closer to our wedding day",
   events = defaultEvents,
   showDivider = true,
+  titleColor,
+  textColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = resolveColor(textColor, "#b3392d");
 
   return (
     <section className="py-6 px-4 text-center max-w-xl mx-auto">
@@ -126,12 +133,18 @@ export const TimelineBlock: React.FC<TimelineBlockProps> = ({
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h3 className="font-script text-4xl sm:text-5xl text-[#b3392d] tracking-wide mb-2">
+        <h3
+          style={{ color: resolvedTitleColor }}
+          className="font-script text-4xl sm:text-5xl tracking-wide mb-2"
+        >
           {title}
         </h3>
 
         {subtitle && (
-          <p className="text-xs sm:text-sm text-[#b3392d]/75 font-medium max-w-sm mx-auto mb-8">
+          <p
+            style={{ color: withAlpha(resolvedTextColor, 0.75) }}
+            className="text-xs sm:text-sm font-medium max-w-sm mx-auto mb-8"
+          >
             {subtitle}
           </p>
         )}
@@ -157,14 +170,23 @@ export const TimelineBlock: React.FC<TimelineBlockProps> = ({
                 </div>
 
                 <div className="pt-0.5">
-                  <span className="inline-block text-[11px] font-bold tracking-widest uppercase text-[#b3392d]">
+                  <span
+                    style={{ color: resolvedTextColor }}
+                    className="inline-block text-[11px] font-bold tracking-widest uppercase"
+                  >
                     {event.time}
                   </span>
-                  <h4 className="text-sm sm:text-base font-serif font-bold text-[#b3392d]">
+                  <h4
+                    style={{ color: resolvedTextColor }}
+                    className="text-sm sm:text-base font-serif font-bold"
+                  >
                     {event.title}
                   </h4>
                   {event.description && (
-                    <p className="text-xs text-[#b3392d]/80 font-medium">
+                    <p
+                      style={{ color: withAlpha(resolvedTextColor, 0.8) }}
+                      className="text-xs font-medium"
+                    >
                       {event.description}
                     </p>
                   )}

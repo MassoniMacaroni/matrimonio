@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { WashiTape, RibbonDivider } from "../decorations/Illustrations";
+import { resolveColor, withAlpha } from "@/lib/color";
 
 export type StoryItem = {
   year: string;
@@ -14,6 +15,8 @@ export type StoryCardBlockProps = {
   tagline?: string;
   items?: StoryItem[];
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
 };
 
 const defaultItems: StoryItem[] = [
@@ -36,8 +39,12 @@ export const StoryCardBlock: React.FC<StoryCardBlockProps> = ({
   tagline = "A glimpse into our journey together",
   items = defaultItems,
   showDivider = true,
+  titleColor,
+  textColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = resolveColor(textColor, "#b3392d");
 
   return (
     <section className="py-6 px-4 text-center max-w-xl mx-auto">
@@ -48,12 +55,18 @@ export const StoryCardBlock: React.FC<StoryCardBlockProps> = ({
         transition={{ duration: 0.6 }}
       >
         {/* Script title: Love Story */}
-        <h3 className="font-script text-4xl sm:text-5xl text-[#b3392d] tracking-wide mb-2">
+        <h3
+          style={{ color: resolvedTitleColor }}
+          className="font-script text-4xl sm:text-5xl tracking-wide mb-2"
+        >
           {title}
         </h3>
 
         {tagline && (
-          <p className="text-xs sm:text-sm text-[#b3392d]/75 font-medium max-w-sm mx-auto mb-8">
+          <p
+            style={{ color: withAlpha(resolvedTextColor, 0.75) }}
+            className="text-xs sm:text-sm font-medium max-w-sm mx-auto mb-8"
+          >
             {tagline}
           </p>
         )}
@@ -74,10 +87,16 @@ export const StoryCardBlock: React.FC<StoryCardBlockProps> = ({
                 <WashiTape />
               </div>
 
-              <span className="inline-block text-xs font-bold tracking-widest uppercase text-[#b3392d] mb-1">
+              <span
+                style={{ color: resolvedTextColor }}
+                className="inline-block text-xs font-bold tracking-widest uppercase mb-1"
+              >
                 {item.year}
               </span>
-              <p className="text-xs sm:text-sm text-[#b3392d]/90 font-medium leading-relaxed">
+              <p
+                style={{ color: withAlpha(resolvedTextColor, 0.9) }}
+                className="text-xs sm:text-sm font-medium leading-relaxed"
+              >
                 {item.text}
               </p>
             </motion.div>

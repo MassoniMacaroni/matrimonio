@@ -2,6 +2,7 @@
 
 import React from "react";
 import { getResponsiveFontSize, resolveFontSizePx } from "@/lib/fontSize";
+import { getButtonColorVars, resolveColor } from "@/lib/color";
 
 export type ButtonBlockProps = {
   label?: string;
@@ -22,6 +23,8 @@ export type ButtonBlockProps = {
     | "craze"
     | "chunko";
   size?: number | string;
+  textColor?: string;
+  backgroundColor?: string;
 };
 
 const fontStyleClasses: Record<string, string> = {
@@ -52,6 +55,8 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
   newTab = false,
   fontStyle = "sans",
   size,
+  textColor,
+  backgroundColor,
 }) => {
   const renderIcon = () => {
     switch (icon) {
@@ -108,24 +113,49 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
     }
   };
 
+  const hasCustomText = typeof textColor === "string" && textColor.trim().length > 0;
+  const hasCustomBg = typeof backgroundColor === "string" && backgroundColor.trim().length > 0;
+  const hasVisibleCustomBg =
+    hasCustomBg && resolveColor(backgroundColor, "transparent") !== "transparent";
+
   const getStyleClass = () => {
     switch (variant) {
       case "rect-filled":
-        return "inline-flex items-center justify-center gap-2 bg-[#b3392d] hover:bg-[#982f25] text-white font-medium tracking-wide px-5 py-2.5 rounded-none text-xs sm:text-sm transition-all shadow-xs hover:shadow-md hover:-translate-y-px active:translate-y-0 cursor-pointer";
+        return `inline-flex items-center justify-center gap-2 ${
+          hasCustomBg ? "hover:brightness-90" : "bg-[#b3392d] hover:bg-[#982f25]"
+        } ${
+          hasCustomText ? "" : "text-white"
+        } font-medium tracking-wide px-5 py-2.5 rounded-none text-xs sm:text-sm transition-all shadow-xs hover:shadow-md hover:-translate-y-px active:translate-y-0 cursor-pointer`;
       case "pill-outline":
-        return "inline-flex items-center justify-center border border-[#b3392d] text-[#b3392d] bg-transparent hover:bg-[#b3392d]/10 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-xs";
+        return `inline-flex items-center justify-center border ${
+          hasCustomText ? "" : "border-[#b3392d] text-[#b3392d]"
+        } ${
+          hasCustomBg
+            ? "hover:brightness-95"
+            : hasCustomText
+            ? "bg-transparent hover:opacity-80"
+            : "bg-transparent hover:bg-[#b3392d]/10"
+        } px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all shadow-xs`;
       case "link":
-        return "inline-flex items-center text-xs sm:text-sm font-serif font-medium text-[#b3392d] hover:underline underline-offset-4";
+        return `inline-flex items-center text-xs sm:text-sm font-serif font-medium ${
+          hasCustomText ? "" : "text-[#b3392d]"
+        } hover:underline underline-offset-4${
+          hasVisibleCustomBg ? " px-3 py-1 rounded-sm hover:brightness-95" : ""
+        }`;
       case "pill-filled":
       default:
-        return "btn-wedding-pill text-xs sm:text-sm px-5 py-2.5 inline-flex items-center justify-center shadow-xs hover:shadow-md";
+        return `btn-wedding-pill text-xs sm:text-sm px-5 py-2.5 inline-flex items-center justify-center shadow-xs hover:shadow-md${
+          hasCustomBg ? " hover:brightness-90" : ""
+        }`;
     }
   };
 
-  const fontSizeStyle =
-    size !== undefined && size !== ""
+  const buttonStyle: React.CSSProperties = {
+    ...(size !== undefined && size !== ""
       ? { fontSize: getResponsiveFontSize(resolveFontSizePx(size, 14)) }
-      : undefined;
+      : {}),
+    ...getButtonColorVars({ textColor, backgroundColor, variant }),
+  };
 
   return (
     <div className={`flex w-full ${alignClasses[align] || "justify-center"} my-2`}>
@@ -134,7 +164,7 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
         target={newTab ? "_blank" : undefined}
         rel={newTab ? "noopener noreferrer" : undefined}
         download={download}
-        style={fontSizeStyle}
+        style={buttonStyle}
         className={`${getStyleClass()} ${fontStyleClasses[fontStyle] || ""}`}
       >
         {renderIcon()}

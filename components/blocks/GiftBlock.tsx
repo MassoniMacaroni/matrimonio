@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { GiftBowFrame, RibbonDivider } from "../decorations/Illustrations";
+import { getButtonColorVars, resolveColor, withAlpha } from "@/lib/color";
 
 export type GiftBlockProps = {
   title?: string;
@@ -10,6 +11,10 @@ export type GiftBlockProps = {
   buttonText?: string;
   buttonLink?: string;
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
+  buttonTextColor?: string;
+  buttonBgColor?: string;
 };
 
 export const GiftBlock: React.FC<GiftBlockProps> = ({
@@ -18,8 +23,21 @@ export const GiftBlock: React.FC<GiftBlockProps> = ({
   buttonText = "Wishing Well",
   buttonLink = "#wishing-well",
   showDivider = true,
+  titleColor,
+  textColor,
+  buttonTextColor,
+  buttonBgColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = textColor
+    ? resolveColor(textColor, "#b3392d")
+    : withAlpha("#b3392d", 0.85);
+  const buttonStyle = getButtonColorVars({
+    textColor: buttonTextColor,
+    backgroundColor: buttonBgColor,
+    variant: "pill-filled",
+  });
 
   return (
     <section id="wishing-well" className="py-6 px-4 text-center max-w-xl mx-auto">
@@ -33,19 +51,29 @@ export const GiftBlock: React.FC<GiftBlockProps> = ({
         <GiftBowFrame>
           <div className="pt-2 pb-1">
             {/* Script title: Wedding Gift */}
-            <h3 className="font-script text-4xl sm:text-5xl text-[#b3392d] tracking-wide mb-3">
+            <h3
+              style={{ color: resolvedTitleColor }}
+              className="font-script text-4xl sm:text-5xl tracking-wide mb-3"
+            >
               {title}
             </h3>
 
             {/* Message */}
-            <p className="text-xs sm:text-sm text-[#b3392d]/85 font-medium leading-relaxed max-w-xs mx-auto mb-6">
+            <p
+              style={{ color: resolvedTextColor }}
+              className="text-xs sm:text-sm font-medium leading-relaxed max-w-xs mx-auto mb-6"
+            >
               {message}
             </p>
 
             {/* Pill button */}
             {buttonText && (
               <div>
-                <a href={buttonLink} className="btn-wedding-pill text-xs tracking-wider uppercase">
+                <a
+                  href={buttonLink}
+                  style={buttonStyle}
+                  className="btn-wedding-pill text-xs tracking-wider uppercase"
+                >
                   {buttonText}
                 </a>
               </div>

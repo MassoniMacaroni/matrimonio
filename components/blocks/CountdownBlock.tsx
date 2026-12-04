@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { LeafFlourish } from "../decorations/Illustrations";
+import { resolveColor, withAlpha } from "@/lib/color";
 
 export type CountdownBlockProps = {
   title?: string;
@@ -17,6 +18,8 @@ export type CountdownBlockProps = {
     | "pillar"
     | "craze"
     | "chunko";
+  titleColor?: string;
+  textColor?: string;
 };
 
 const titleFontClasses: Record<string, string> = {
@@ -35,8 +38,12 @@ export const CountdownBlock: React.FC<CountdownBlockProps> = ({
   title = "counting the days",
   targetDate = "2027-09-18T15:00:00",
   fontStyle = "retro",
+  titleColor,
+  textColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = resolveColor(textColor, "#b3392d");
   const [timeLeft, setTimeLeft] = useState<{
     days: number;
     hours: number;
@@ -78,9 +85,10 @@ export const CountdownBlock: React.FC<CountdownBlockProps> = ({
       >
         {/* Title */}
         <h3
+          style={{ color: resolvedTitleColor }}
           className={`${
             titleFontClasses[fontStyle] || titleFontClasses.retro
-          } text-[#b3392d] mb-4`}
+          } mb-4`}
         >
           {title}
         </h3>
@@ -91,24 +99,30 @@ export const CountdownBlock: React.FC<CountdownBlockProps> = ({
           className="relative flex items-center justify-center gap-3 sm:gap-6 mt-1 mb-2 px-6"
         >
           {/* Left Leaf Flourish */}
-          <div className="hidden xs:block sm:block text-[#b3392d]">
-            <LeafFlourish flip />
+          <div className="hidden xs:block sm:block" style={{ color: resolvedTextColor }}>
+            <LeafFlourish flip color={resolvedTextColor} />
           </div>
 
           <div className="flex flex-col items-center">
             {/* Digits with colons: 136 : 05 : 51 : 31 */}
-            <div className="flex items-center text-3xl sm:text-4xl md:text-5xl font-mono font-medium tracking-wider text-[#b3392d]">
+            <div
+              style={{ color: resolvedTextColor }}
+              className="flex items-center text-3xl sm:text-4xl md:text-5xl font-mono font-medium tracking-wider"
+            >
               <span>{String(timeLeft.days).padStart(2, "0")}</span>
-              <span className="mx-1 text-[#b3392d]/60 font-sans">:</span>
+              <span className="mx-1 font-sans" style={{ color: withAlpha(resolvedTextColor, 0.6) }}>:</span>
               <span>{String(timeLeft.hours).padStart(2, "0")}</span>
-              <span className="mx-1 text-[#b3392d]/60 font-sans">:</span>
+              <span className="mx-1 font-sans" style={{ color: withAlpha(resolvedTextColor, 0.6) }}>:</span>
               <span>{String(timeLeft.minutes).padStart(2, "0")}</span>
-              <span className="mx-1 text-[#b3392d]/60 font-sans">:</span>
+              <span className="mx-1 font-sans" style={{ color: withAlpha(resolvedTextColor, 0.6) }}>:</span>
               <span>{String(timeLeft.seconds).padStart(2, "0")}</span>
             </div>
 
             {/* Sub labels */}
-            <div className="grid grid-cols-4 w-full text-[10px] sm:text-xs tracking-[0.2em] font-semibold text-[#b3392d]/75 uppercase mt-2">
+            <div
+              style={{ color: withAlpha(resolvedTextColor, 0.75) }}
+              className="grid grid-cols-4 w-full text-[10px] sm:text-xs tracking-[0.2em] font-semibold uppercase mt-2"
+            >
               <span className="text-center">Days</span>
               <span className="text-center">Hours</span>
               <span className="text-center">Mins</span>
@@ -117,8 +131,8 @@ export const CountdownBlock: React.FC<CountdownBlockProps> = ({
           </div>
 
           {/* Right Leaf Flourish */}
-          <div className="hidden xs:block sm:block text-[#b3392d]">
-            <LeafFlourish />
+          <div className="hidden xs:block sm:block" style={{ color: resolvedTextColor }}>
+            <LeafFlourish color={resolvedTextColor} />
           </div>
         </div>
       </motion.div>

@@ -352,49 +352,65 @@
         }
       },
       {
-        "type": "TextBlock",
+        "type": "ContainerBlock",
         "props": {
-          "id": "TextBlock-c29d783b-1cae-497b-9978-063ffa51f0c2",
-          "content": "We're tying the knot! ",
-          "fontStyle": "serif",
-          "size": 14,
-          "color": "body",
+          "content": [
+            {
+              "type": "TextBlock",
+              "props": {
+                "id": "TextBlock-d5914980-2dfe-40a7-b138-42d84c710a0a",
+                "content": "WE'RE TYING THE KNOT!\n",
+                "fontStyle": "sans",
+                "size": 14,
+                "color": "#982f25",
+                "align": "center",
+                "uppercase": true,
+                "tracking": "widest",
+                "maxWidth": "sm",
+                "marginBottom": "sm"
+              }
+            },
+            {
+              "type": "TextBlock",
+              "props": {
+                "id": "TextBlock-7355cf00-0ad4-4ef5-8667-2cb76021202e",
+                "content": "\nFORMAL INVITATIONS, DETAILS & RSVP TO FOLLOW.",
+                "fontStyle": "sans",
+                "size": 10,
+                "color": "muted",
+                "align": "center",
+                "uppercase": true,
+                "tracking": "widest",
+                "maxWidth": "sm",
+                "marginBottom": "md"
+              }
+            }
+          ],
+          "variant": "standard",
+          "maxWidth": "xl",
+          "paddingY": "md",
           "align": "center",
-          "uppercase": false,
-          "tracking": "normal",
-          "maxWidth": "sm",
-          "marginBottom": "none"
-        }
-      },
-      {
-        "type": "TextBlock",
-        "props": {
-          "id": "TextBlock-1c65ba91-cbde-4869-9310-bc8507862f08",
-          "content": "Formal invitations, details & RSVP to follow.",
-          "fontStyle": "serif",
-          "size": 14,
-          "color": "body",
-          "align": "center",
-          "uppercase": false,
-          "tracking": "normal",
-          "maxWidth": "sm",
-          "marginBottom": "lg"
+          "showDivider": false,
+          "animate": true,
+          "id": "ContainerBlock-25aa19be-8294-454b-9935-81b15e9de140"
         }
       },
       {
         "type": "HeadingBlock",
         "props": {
           "id": "std-title",
-          "text": "Save the date",
+          "text": "SAVE THE DATE",
           "as": "h3",
           "fontStyle": "craze",
-          "size": 20,
-          "color": "primary",
+          "size": 40,
+          "color": "#b3392d",
           "align": "center",
           "uppercase": false,
-          "tracking": "normal",
+          "tracking": "wide",
           "withSparkles": false,
-          "marginBottom": "none"
+          "marginBottom": "none",
+          "wrap": false,
+          "offsetX": -1
         }
       },
       {
@@ -403,13 +419,14 @@
           "label": "SATURDAY, SEPTEMBER 18TH 2027",
           "url": "#",
           "variant": "rect-filled",
-          "fontStyle": "sans",
-          "size": 14,
+          "fontStyle": "craze",
+          "size": 16,
           "icon": "none",
           "download": "",
           "align": "center",
           "newTab": false,
-          "id": "ButtonBlock-9836c5c5-6a99-4cd5-8050-48d92d77cc1a"
+          "id": "ButtonBlock-9836c5c5-6a99-4cd5-8050-48d92d77cc1a",
+          "textColor": "#f6efe5"
         }
       },
       {
@@ -432,8 +449,8 @@
         "props": {
           "stickers": [
             {
-              "url": "/images/dancingmanwheart.png",
-              "alt": "Fabric Heart",
+              "url": "/images/vinosketch.png",
+              "alt": "Vino Glass",
               "rotation": "-4",
               "size": "xl"
             },
@@ -441,53 +458,48 @@
               "url": "/images/harbourbridge.png",
               "alt": "Red Cocktail",
               "rotation": "2",
-              "size": "lg"
-            },
-            {
-              "url": "/images/doxxie.png",
-              "alt": "Doxxie Pup",
-              "rotation": "-2",
-              "size": "lg"
-            },
-            {
-              "url": "/images/discoball.png",
-              "alt": "Wedding Cake",
-              "rotation": "4"
+              "size": "xl"
             },
             {
               "url": "/images/bordercollie.png",
               "alt": "Border Collie",
               "rotation": "2",
-              "size": "lg"
-            },
-            {
-              "url": "/images/vinosketch.png",
-              "alt": "Vino Glass",
-              "rotation": "-4",
-              "size": "md"
-            },
-            {
-              "url": "/images/gummybear.png",
-              "alt": "Disco Ball",
-              "rotation": "4",
-              "size": "lg"
+              "size": "xl"
             },
             {
               "url": "/images/martini.png",
               "alt": "Martini",
               "rotation": "-2",
-              "size": "md"
+              "size": "xl"
+            },
+            {
+              "url": "/images/doxxie.png",
+              "alt": "Doxxie Pup",
+              "rotation": "-2",
+              "size": "xl"
+            },
+            {
+              "url": "/images/dancingmanwheart.png",
+              "alt": "Fabric Heart",
+              "rotation": "-4",
+              "size": "xl"
+            },
+            {
+              "url": "/images/discoball.png",
+              "alt": "Wedding Cake",
+              "rotation": "4",
+              "size": "xl"
             }
           ],
           "fullBleed": true,
           "distribution": "space-evenly",
           "gap": "md",
-          "paddingY": "md",
+          "paddingY": "lg",
           "maxWidth": "full",
-          "borderStyle": "none",
-          "shadowStyle": "none",
+          "borderStyle": "thin-white",
+          "shadowStyle": "flat",
           "tiltStyle": "none",
-          "hoverEffect": "scale",
+          "hoverEffect": "wiggle",
           "baseSize": "sm",
           "lineDivider": "none",
           "id": "StickerRibbonBlock-30d3b2cc-0643-417e-959a-673c96c5a32e"

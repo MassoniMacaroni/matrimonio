@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { RsvpDoodles, RibbonDivider } from "../decorations/Illustrations";
+import { getButtonColorVars, resolveColor } from "@/lib/color";
 
 export type RsvpBlockProps = {
   deadlineText?: string;
@@ -10,6 +11,10 @@ export type RsvpBlockProps = {
   buttonLink?: string;
   note?: string;
   showDivider?: boolean;
+  titleColor?: string;
+  textColor?: string;
+  buttonTextColor?: string;
+  buttonBgColor?: string;
 };
 
 export const RsvpBlock: React.FC<RsvpBlockProps> = ({
@@ -18,8 +23,19 @@ export const RsvpBlock: React.FC<RsvpBlockProps> = ({
   buttonLink = "mailto:rsvp@julesnjon.com?subject=Wedding%20RSVP",
   note = "to help us with final arrangements for our special day.",
   showDivider = false,
+  titleColor,
+  textColor,
+  buttonTextColor,
+  buttonBgColor,
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const resolvedTitleColor = resolveColor(titleColor, "#b3392d");
+  const resolvedTextColor = resolveColor(textColor, "#b3392d");
+  const buttonStyle = getButtonColorVars({
+    textColor: buttonTextColor,
+    backgroundColor: buttonBgColor,
+    variant: "pill-filled",
+  });
 
   return (
     <section id="rsvp" className="py-8 px-4 text-center max-w-xl mx-auto">
@@ -37,14 +53,20 @@ export const RsvpBlock: React.FC<RsvpBlockProps> = ({
 
         {/* Big Bold Stacked RSVP Typography */}
         <div className="my-1 select-none">
-          <h2 className="text-6xl sm:text-7xl font-serif font-black text-[#b3392d] tracking-widest leading-none flex flex-col items-center">
+          <h2
+            style={{ color: resolvedTitleColor }}
+            className="text-6xl sm:text-7xl font-serif font-black tracking-widest leading-none flex flex-col items-center"
+          >
             <span>RS</span>
             <span>VP</span>
           </h2>
         </div>
 
         {/* RSVP Deadline Text */}
-        <div className="mt-4 mb-6 max-w-xs mx-auto text-xs sm:text-sm text-[#b3392d] font-medium leading-relaxed">
+        <div
+          style={{ color: resolvedTextColor }}
+          className="mt-4 mb-6 max-w-xs mx-auto text-xs sm:text-sm font-medium leading-relaxed"
+        >
           <p className="font-semibold">{deadlineText}</p>
           {note && <p className="opacity-90 mt-0.5">{note}</p>}
         </div>
@@ -54,6 +76,7 @@ export const RsvpBlock: React.FC<RsvpBlockProps> = ({
           <div>
             <a
               href={buttonLink}
+              style={buttonStyle}
               className="btn-wedding-pill px-8 py-2.5 text-xs font-semibold tracking-widest uppercase"
             >
               {buttonText}
