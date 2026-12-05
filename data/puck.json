@@ -418,6 +418,64 @@
             {
               "type": "TextBlock",
               "props": {
+                "id": "TextBlock-b81bc2d8-a95a-4cb3-b107-993b0c71dc2e",
+                "content": "",
+                "fontStyle": "serif",
+                "size": 12,
+                "color": "body",
+                "align": "center",
+                "uppercase": false,
+                "tracking": "normal",
+                "maxWidth": "sm",
+                "marginBottom": "none"
+              }
+            }
+          ],
+          "id": "ContainerBlock-d1a04b95-eeac-4137-83ae-79ee90322365",
+          "variant": "standard",
+          "maxWidth": "full",
+          "paddingY": "xl",
+          "align": "center",
+          "showDivider": false,
+          "animate": true
+        }
+      },
+      {
+        "type": "ContainerBlock",
+        "props": {
+          "content": [
+            {
+              "type": "TextBlock",
+              "props": {
+                "id": "TextBlock-14dff980-efd3-47f9-ba56-f2f9fcba9b11",
+                "content": "",
+                "fontStyle": "serif",
+                "size": 12,
+                "color": "body",
+                "align": "center",
+                "uppercase": false,
+                "tracking": "normal",
+                "maxWidth": "sm",
+                "marginBottom": "none"
+              }
+            }
+          ],
+          "id": "ContainerBlock-b58706f6-4cd0-4301-986f-b1054330fcf9",
+          "variant": "standard",
+          "maxWidth": "full",
+          "paddingY": "none",
+          "align": "center",
+          "showDivider": false,
+          "animate": true
+        }
+      },
+      {
+        "type": "ContainerBlock",
+        "props": {
+          "content": [
+            {
+              "type": "TextBlock",
+              "props": {
                 "id": "TextBlock-d5914980-2dfe-40a7-b138-42d84c710a0a",
                 "content": "WE'RE TYING THE KNOT!\n",
                 "fontStyle": "sans",
@@ -454,7 +512,7 @@
                 "src": "/images/redcocktail.png",
                 "alt": "Wedding decoration",
                 "frameStyle": "none",
-                "size": "xs",
+                "size": "md",
                 "aspectRatio": "auto",
                 "caption": "",
                 "rotation": "8",
@@ -471,7 +529,9 @@
                 "paddingLeft": -60,
                 "paddingRight": -60,
                 "borderStyle": "thin-white",
-                "shadowStyle": "flat"
+                "shadowStyle": "flat",
+                "offsetX": 0,
+                "offsetY": 18
               }
             },
             {
@@ -500,7 +560,40 @@
                 "paddingLeft": -19,
                 "paddingRight": 0,
                 "borderStyle": "thin-white",
-                "shadowStyle": "flat"
+                "shadowStyle": "flat",
+                "offsetX": -6,
+                "offsetY": -35
+              }
+            },
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
+                "id": "AnimatedImageBlock-fe37d020-f02a-463d-98de-700001eeb77c",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/weddingcake.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "md",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "-12",
+                "animation": "float-sway",
+                "speed": "fast",
+                "delay": "0",
+                "hoverEffect": "wiggle",
+                "placement": "container-center-left",
+                "align": "center",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": 120,
+                "paddingRight": 0,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat",
+                "offsetX": 24,
+                "offsetY": -35
               }
             },
             {
@@ -531,35 +624,6 @@
                 "showDivider": false,
                 "animate": true
               }
-            },
-            {
-              "type": "AnimatedImageBlock",
-              "props": {
-                "id": "AnimatedImageBlock-fe37d020-f02a-463d-98de-700001eeb77c",
-                "imageType": "url",
-                "illustration": "cherries",
-                "src": "/images/weddingcake.png",
-                "alt": "Wedding decoration",
-                "frameStyle": "none",
-                "size": "sm",
-                "aspectRatio": "auto",
-                "caption": "",
-                "rotation": "0",
-                "animation": "float-sway",
-                "speed": "fast",
-                "delay": "0",
-                "hoverEffect": "wiggle",
-                "placement": "container-center-left",
-                "align": "center",
-                "hideOnMobile": false,
-                "zIndex": "normal",
-                "linkUrl": "",
-                "newTab": false,
-                "paddingLeft": 120,
-                "paddingRight": 0,
-                "borderStyle": "thin-white",
-                "shadowStyle": "flat"
-              }
             }
           ],
           "variant": "standard",
@@ -572,53 +636,98 @@
         }
       },
       {
-        "type": "HeadingBlock",
+        "type": "ContainerBlock",
         "props": {
-          "id": "std-title",
-          "text": "SAVE THE DATE",
-          "as": "h3",
-          "fontStyle": "chunko",
-          "size": 32,
-          "color": "#b3392d",
+          "content": [
+            {
+              "type": "HeadingBlock",
+              "props": {
+                "id": "std-title",
+                "text": "SAVE THE DATE",
+                "as": "h3",
+                "fontStyle": "chunko",
+                "size": 32,
+                "color": "#b3392d",
+                "align": "center",
+                "uppercase": false,
+                "tracking": "wide",
+                "withSparkles": false,
+                "marginBottom": "none",
+                "wrap": false,
+                "offsetX": -1
+              }
+            },
+            {
+              "type": "ButtonBlock",
+              "props": {
+                "label": "SEPTEMBER 18TH 2027",
+                "url": "#",
+                "variant": "rect-filled",
+                "fontStyle": "chunko",
+                "size": 18,
+                "icon": "none",
+                "download": "",
+                "align": "center",
+                "newTab": false,
+                "id": "ButtonBlock-9836c5c5-6a99-4cd5-8050-48d92d77cc1a",
+                "textColor": "#f6efe5",
+                "tracking": "widest"
+              }
+            },
+            {
+              "type": "TextBlock",
+              "props": {
+                "id": "TextBlock-7e90051b-8509-46cb-a258-8ad0496b15c3",
+                "content": "The Rocks, Sydney · Australia",
+                "fontStyle": "sans",
+                "size": 10,
+                "color": "muted",
+                "align": "center",
+                "uppercase": true,
+                "tracking": "widest",
+                "maxWidth": "sm",
+                "marginBottom": "md"
+              }
+            },
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
+                "id": "AnimatedImageBlock-935e7f98-a53f-4f29-a0b0-ebf9ae9e68d9",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/discoball.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "sm",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "0",
+                "animation": "float-sway",
+                "speed": "normal",
+                "delay": "0",
+                "hoverEffect": "lift",
+                "placement": "corner-top-right",
+                "align": "right",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": -41,
+                "paddingRight": -12,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat",
+                "offsetY": -19,
+                "offsetX": -15
+              }
+            }
+          ],
+          "variant": "standard",
+          "maxWidth": "xl",
+          "paddingY": "md",
           "align": "center",
-          "uppercase": false,
-          "tracking": "wide",
-          "withSparkles": false,
-          "marginBottom": "none",
-          "wrap": false,
-          "offsetX": -1
-        }
-      },
-      {
-        "type": "ButtonBlock",
-        "props": {
-          "label": "SEPTEMBER 18TH 2027",
-          "url": "#",
-          "variant": "rect-filled",
-          "fontStyle": "chunko",
-          "size": 18,
-          "icon": "none",
-          "download": "",
-          "align": "center",
-          "newTab": false,
-          "id": "ButtonBlock-9836c5c5-6a99-4cd5-8050-48d92d77cc1a",
-          "textColor": "#f6efe5",
-          "tracking": "widest"
-        }
-      },
-      {
-        "type": "TextBlock",
-        "props": {
-          "id": "TextBlock-7e90051b-8509-46cb-a258-8ad0496b15c3",
-          "content": "The Rocks, Sydney · Australia",
-          "fontStyle": "sans",
-          "size": 10,
-          "color": "muted",
-          "align": "center",
-          "uppercase": true,
-          "tracking": "widest",
-          "maxWidth": "sm",
-          "marginBottom": "md"
+          "showDivider": false,
+          "animate": true,
+          "id": "ContainerBlock-8ac65996-a384-4a8a-8086-bd0da1bc0532"
         }
       },
       {
@@ -631,17 +740,17 @@
                 "id": "AnimatedImageBlock-c319c521-7523-472a-889d-e44a4a6cffe3",
                 "imageType": "url",
                 "illustration": "cherries",
-                "src": "/images/discoball.png",
+                "src": "/images/martini.png",
                 "alt": "Wedding decoration",
                 "frameStyle": "none",
                 "size": "sm",
                 "aspectRatio": "auto",
                 "caption": "",
-                "rotation": "0",
+                "rotation": "-12",
                 "animation": "float-sway",
-                "speed": "fast",
+                "speed": "normal",
                 "delay": "1",
-                "hoverEffect": "lift",
+                "hoverEffect": "tilt",
                 "placement": "container-center-left",
                 "align": "right",
                 "hideOnMobile": false,
@@ -651,43 +760,16 @@
                 "paddingLeft": -31,
                 "paddingRight": -12,
                 "borderStyle": "thin-white",
-                "shadowStyle": "flat"
-              }
-            },
-            {
-              "type": "AnimatedImageBlock",
-              "props": {
-                "id": "AnimatedImageBlock-935e7f98-a53f-4f29-a0b0-ebf9ae9e68d9",
-                "imageType": "url",
-                "illustration": "cherries",
-                "src": "/images/vinosketch.png",
-                "alt": "Wedding decoration",
-                "frameStyle": "none",
-                "size": "xs",
-                "aspectRatio": "auto",
-                "caption": "",
-                "rotation": "0",
-                "animation": "float-sway",
-                "speed": "normal",
-                "delay": "0",
-                "hoverEffect": "lift",
-                "placement": "container-center-right",
-                "align": "right",
-                "hideOnMobile": false,
-                "zIndex": "normal",
-                "linkUrl": "",
-                "newTab": false,
-                "paddingLeft": -36,
-                "paddingRight": -12,
-                "borderStyle": "thin-white",
-                "shadowStyle": "flat"
+                "shadowStyle": "flat",
+                "offsetX": 12,
+                "offsetY": -48
               }
             }
           ],
           "id": "ContainerBlock-2adf0e78-c3aa-40ff-96c6-97518fa23088",
           "variant": "standard",
           "maxWidth": "full",
-          "paddingY": "xl",
+          "paddingY": "sm",
           "align": "center",
           "showDivider": false,
           "animate": true
@@ -700,11 +782,41 @@
             {
               "type": "ContainerBlock",
               "props": {
-                "content": [],
+                "content": [
+                  {
+                    "type": "AnimatedImageBlock",
+                    "props": {
+                      "id": "AnimatedImageBlock-52374aad-d126-4ffa-87a2-61d5812e7351",
+                      "imageType": "url",
+                      "illustration": "cherries",
+                      "src": "/images/dancingmanwheart.png",
+                      "alt": "Wedding decoration",
+                      "frameStyle": "none",
+                      "size": "lg",
+                      "aspectRatio": "auto",
+                      "caption": "",
+                      "rotation": "8",
+                      "animation": "float-sway",
+                      "speed": "slow",
+                      "delay": "0",
+                      "hoverEffect": "lift",
+                      "placement": "inline",
+                      "align": "center",
+                      "hideOnMobile": false,
+                      "zIndex": "normal",
+                      "linkUrl": "",
+                      "newTab": false,
+                      "paddingLeft": -60,
+                      "paddingRight": -60,
+                      "borderStyle": "thin-white",
+                      "shadowStyle": "flat"
+                    }
+                  }
+                ],
                 "id": "countdown-container",
                 "variant": "standard",
                 "maxWidth": "xl",
-                "paddingY": "xl",
+                "paddingY": "none",
                 "align": "center",
                 "showDivider": false,
                 "animate": true
@@ -738,7 +850,7 @@
             {
               "type": "AnimatedImageBlock",
               "props": {
-                "id": "AnimatedImageBlock-c40f30ee-0868-42e5-80c8-8efb856cdc21",
+                "id": "AnimatedImageBlock-9f53e61a-e923-4c3e-a30f-9b599690c01d",
                 "imageType": "url",
                 "illustration": "cherries",
                 "src": "/images/Asset 1.png",

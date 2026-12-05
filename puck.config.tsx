@@ -839,6 +839,10 @@ export const config: Config<Props> = {
           label: "Placement / Border Position",
           options: [
             { label: "Inline (Standard Content Flow)", value: "inline" },
+            {
+              label: "Custom Position in Container (X / Y)",
+              value: "container-custom",
+            },
             { label: "Container Top-Left Corner", value: "corner-top-left" },
             { label: "Container Top-Right Corner", value: "corner-top-right" },
             {
@@ -869,6 +873,80 @@ export const config: Config<Props> = {
             { label: "Left", value: "left" },
             { label: "Right", value: "right" },
           ],
+        },
+        posX: {
+          type: "custom",
+          label: "Container X Position (%)",
+          render: ({ field, name, value, onChange }) => (
+            <AlignmentField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              axis="x"
+              defaultPercent={50}
+              min={-50}
+              max={150}
+              sliderMin={0}
+              sliderMax={100}
+              step={1}
+            />
+          ),
+        },
+        posY: {
+          type: "custom",
+          label: "Container Y Position (%)",
+          render: ({ field, name, value, onChange }) => (
+            <AlignmentField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              axis="y"
+              defaultPercent={50}
+              min={-50}
+              max={150}
+              sliderMin={0}
+              sliderMax={100}
+              step={1}
+            />
+          ),
+        },
+        offsetX: {
+          type: "custom",
+          label: "Fine-Tune X Offset (px)",
+          render: ({ field, name, value, onChange }) => (
+            <PaddingField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={0}
+              min={-300}
+              max={300}
+              sliderMin={-150}
+              sliderMax={150}
+              step={1}
+            />
+          ),
+        },
+        offsetY: {
+          type: "custom",
+          label: "Fine-Tune Y Offset (px)",
+          render: ({ field, name, value, onChange }) => (
+            <PaddingField
+              field={field}
+              name={name}
+              value={value}
+              onChange={onChange}
+              defaultPx={0}
+              min={-300}
+              max={300}
+              sliderMin={-150}
+              sliderMax={150}
+              step={1}
+            />
+          ),
         },
         paddingLeft: {
           type: "custom",
@@ -933,6 +1011,20 @@ export const config: Config<Props> = {
           ],
         },
       },
+      resolveFields: (data, { fields }) => {
+        const placement = data.props.placement || "inline";
+        const nextFields = { ...fields };
+        if (placement !== "inline") {
+          delete nextFields.align;
+          delete nextFields.paddingLeft;
+          delete nextFields.paddingRight;
+        }
+        if (placement !== "container-custom") {
+          delete nextFields.posX;
+          delete nextFields.posY;
+        }
+        return nextFields;
+      },
       defaultProps: {
         imageType: "illustration",
         illustration: "cherries",
@@ -951,6 +1043,10 @@ export const config: Config<Props> = {
         hoverEffect: "lift",
         placement: "inline",
         align: "center",
+        posX: 50,
+        posY: 50,
+        offsetX: 0,
+        offsetY: 0,
         paddingLeft: 0,
         paddingRight: 0,
         hideOnMobile: false,

@@ -77,6 +77,7 @@ export type AnimatedImageBlockProps = {
   // Positioning & Placement
   placement?:
     | "inline"
+    | "container-custom"
     | "container-center-left"
     | "container-center-right"
     | "corner-top-left"
@@ -92,6 +93,10 @@ export type AnimatedImageBlockProps = {
     | "fixed-left"
     | "fixed-right";
   align?: "center" | "left" | "right";
+  posX?: number;
+  posY?: number;
+  offsetX?: number;
+  offsetY?: number;
   paddingLeft?: number;
   paddingRight?: number;
   hideOnMobile?: boolean;
@@ -152,6 +157,10 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
   hoverEffect = "lift",
   placement = "inline",
   align = "center",
+  posX = 50,
+  posY = 50,
+  offsetX = 0,
+  offsetY = 0,
   paddingLeft = 0,
   paddingRight = 0,
   hideOnMobile = false,
@@ -437,11 +446,22 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
     }
   }, [placement]);
 
+  const parseFiniteNumber = (val: unknown, fallback: number): number => {
+    const parsed = typeof val === "number" ? val : Number(val);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  };
+  const resolvedPosX = parseFiniteNumber(posX, 50);
+  const resolvedPosY = parseFiniteNumber(posY, 50);
+  const resolvedOffsetX = parseFiniteNumber(offsetX, 0);
+  const resolvedOffsetY = parseFiniteNumber(offsetY, 0);
+  const hasOffset = resolvedOffsetX !== 0 || resolvedOffsetY !== 0;
+  const offsetTransform = hasOffset
+    ? `translate3d(${resolvedOffsetX}px, ${resolvedOffsetY}px, 0)`
+    : undefined;
+
   if (isInline) {
-    const rawLeft = Number(paddingLeft);
-    const rawRight = Number(paddingRight);
-    const leftVal = Number.isFinite(rawLeft) ? rawLeft : 0;
-    const rightVal = Number.isFinite(rawRight) ? rawRight : 0;
+    const leftVal = parseFiniteNumber(paddingLeft, 0);
+    const rightVal = parseFiniteNumber(paddingRight, 0);
     const paddingStyle: React.CSSProperties | undefined =
       leftVal > 0 || rightVal > 0
         ? {
@@ -449,11 +469,12 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
             paddingRight: rightVal > 0 ? `${rightVal}px` : undefined,
           }
         : undefined;
-    const negativeMarginStyle: React.CSSProperties | undefined =
-      leftVal < 0 || rightVal < 0
+    const inlineInnerStyle: React.CSSProperties | undefined =
+      leftVal < 0 || rightVal < 0 || offsetTransform
         ? {
             marginLeft: leftVal < 0 ? `${leftVal}px` : undefined,
             marginRight: rightVal < 0 ? `${rightVal}px` : undefined,
+            transform: offsetTransform,
           }
         : undefined;
 
@@ -464,7 +485,7 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
         style={paddingStyle}
         className={`flex ${alignClasses[align] || alignClasses.center} shrink-0 my-2 ${zClass} ${mobileClass}`}
       >
-        <div className="inline-flex" style={negativeMarginStyle}>
+        <div className="inline-flex" style={inlineInnerStyle}>
           {animatedElement}
         </div>
       </div>
@@ -502,7 +523,19 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
     "fixed-right": "fixed top-1/2 -translate-y-1/2 right-3 sm:right-6",
   };
 
-  const placementClasses = placementClassMap[placement] || placementClassMap["border-left"];
+  const isCustomContainer = placement === "container-custom";
+  const clampAnchor = (pct: number) => Math.min(100, Math.max(0, pct));
+  const customContainerStyle: React.CSSProperties | undefined = isCustomContainer
+    ? {
+        left: `${resolvedPosX}%`,
+        top: `${resolvedPosY}%`,
+        transform: `translate(-${clampAnchor(resolvedPosX)}%, -${clampAnchor(resolvedPosY)}%)`,
+      }
+    : undefined;
+
+  const placementClasses = isCustomContainer
+    ? "absolute w-max max-w-full"
+    : placementClassMap[placement] || placementClassMap["border-left"];
 
   return (
     <>
@@ -516,9 +549,16 @@ export const AnimatedImageBlock: React.FC<AnimatedImageBlockProps> = ({
       <div
         ref={rootRef}
         data-placement-border={placement}
+        style={customContainerStyle}
         className={`${placementClasses} ${zClass} ${mobileClass} pointer-events-auto select-none`}
       >
-        {animatedElement}
+        {hasOffset ? (
+          <div className="inline-block" style={{ transform: offsetTransform }}>
+            {animatedElement}
+          </div>
+        ) : (
+          animatedElement
+        )}
       </div>
     </>
   );
