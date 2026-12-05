@@ -418,35 +418,6 @@
             {
               "type": "TextBlock",
               "props": {
-                "id": "TextBlock-b81bc2d8-a95a-4cb3-b107-993b0c71dc2e",
-                "content": "",
-                "fontStyle": "serif",
-                "size": 12,
-                "color": "body",
-                "align": "center",
-                "uppercase": false,
-                "tracking": "normal",
-                "maxWidth": "sm",
-                "marginBottom": "none"
-              }
-            }
-          ],
-          "id": "ContainerBlock-d1a04b95-eeac-4137-83ae-79ee90322365",
-          "variant": "standard",
-          "maxWidth": "full",
-          "paddingY": "xl",
-          "align": "center",
-          "showDivider": false,
-          "animate": true
-        }
-      },
-      {
-        "type": "ContainerBlock",
-        "props": {
-          "content": [
-            {
-              "type": "TextBlock",
-              "props": {
                 "id": "TextBlock-14dff980-efd3-47f9-ba56-f2f9fcba9b11",
                 "content": "",
                 "fontStyle": "serif",
@@ -543,7 +514,7 @@
                 "src": "/images/harbourbridge.png",
                 "alt": "Wedding decoration",
                 "frameStyle": "none",
-                "size": "sm",
+                "size": "md",
                 "aspectRatio": "auto",
                 "caption": "",
                 "rotation": "0",
@@ -561,7 +532,7 @@
                 "paddingRight": 0,
                 "borderStyle": "thin-white",
                 "shadowStyle": "flat",
-                "offsetX": -6,
+                "offsetX": -32,
                 "offsetY": -35
               }
             },
@@ -717,7 +688,7 @@
                 "borderStyle": "thin-white",
                 "shadowStyle": "flat",
                 "offsetY": -19,
-                "offsetX": -15
+                "offsetX": -46
               }
             }
           ],
@@ -761,15 +732,15 @@
                 "paddingRight": -12,
                 "borderStyle": "thin-white",
                 "shadowStyle": "flat",
-                "offsetX": 12,
-                "offsetY": -48
+                "offsetX": 24,
+                "offsetY": -65
               }
             }
           ],
           "id": "ContainerBlock-2adf0e78-c3aa-40ff-96c6-97518fa23088",
           "variant": "standard",
           "maxWidth": "full",
-          "paddingY": "sm",
+          "paddingY": "xl",
           "align": "center",
           "showDivider": false,
           "animate": true
@@ -811,6 +782,19 @@
                       "borderStyle": "thin-white",
                       "shadowStyle": "flat"
                     }
+                  },
+                  {
+                    "type": "ContainerBlock",
+                    "props": {
+                      "content": [],
+                      "id": "ContainerBlock-25e59d14-26f0-4a73-9576-56a502e823cb",
+                      "variant": "standard",
+                      "maxWidth": "full",
+                      "paddingY": "xl",
+                      "align": "center",
+                      "showDivider": false,
+                      "animate": true
+                    }
                   }
                 ],
                 "id": "countdown-container",
@@ -838,6 +822,19 @@
           "variant": "standard",
           "maxWidth": "xl",
           "paddingY": "sm",
+          "align": "center",
+          "showDivider": false,
+          "animate": true
+        }
+      },
+      {
+        "type": "ContainerBlock",
+        "props": {
+          "content": [],
+          "id": "ContainerBlock-d162b96d-6928-4551-b540-c5885b1bfe73",
+          "variant": "standard",
+          "maxWidth": "full",
+          "paddingY": "xl",
           "align": "center",
           "showDivider": false,
           "animate": true
