@@ -1026,6 +1026,16 @@ export const config: Config<Props> = {
             />
           ),
         },
+        tracking: {
+          type: "select",
+          label: "Letter Spacing",
+          options: [
+            { label: "Tight", value: "tight" },
+            { label: "Normal", value: "normal" },
+            { label: "Wide", value: "wide" },
+            { label: "Widest (Spaced)", value: "widest" },
+          ],
+        },
         textColor: colorField("Font Color", {
           defaultColor: "#ffffff",
           placeholder: "Auto by variant",
@@ -1042,6 +1052,7 @@ export const config: Config<Props> = {
         variant: "pill-filled",
         fontStyle: "sans",
         size: 14,
+        tracking: "normal",
         textColor: "",
         backgroundColor: "",
         icon: "none",

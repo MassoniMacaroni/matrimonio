@@ -299,7 +299,7 @@
                       "withSparkles": false,
                       "marginBottom": "none",
                       "wrap": true,
-                      "offsetX": 26
+                      "offsetX": -4
                     }
                   },
                   {
@@ -311,7 +311,7 @@
                       "src": "/images/khheart.png",
                       "alt": "Wedding decoration",
                       "frameStyle": "none",
-                      "size": "md",
+                      "size": "sm",
                       "aspectRatio": "auto",
                       "caption": "",
                       "rotation": "0",
@@ -325,7 +325,7 @@
                       "zIndex": "normal",
                       "linkUrl": "",
                       "newTab": false,
-                      "paddingLeft": -19,
+                      "paddingLeft": -34,
                       "paddingRight": 0,
                       "borderStyle": "thin-white",
                       "shadowStyle": "soft"
@@ -528,9 +528,9 @@
           "rotation": "0",
           "animation": "float-sway",
           "speed": "normal",
-          "delay": "0",
+          "delay": "0.5",
           "hoverEffect": "lift",
-          "placement": "corner-bottom-right",
+          "placement": "corner-bottom-left",
           "align": "center",
           "hideOnMobile": false,
           "zIndex": "normal",
@@ -548,8 +548,8 @@
           "id": "std-title",
           "text": "SAVE THE DATE",
           "as": "h3",
-          "fontStyle": "craze",
-          "size": 40,
+          "fontStyle": "chunko",
+          "size": 32,
           "color": "#b3392d",
           "align": "center",
           "uppercase": false,
@@ -563,17 +563,18 @@
       {
         "type": "ButtonBlock",
         "props": {
-          "label": "SATURDAY, SEPTEMBER 18TH 2027",
+          "label": "SEPTEMBER 18TH 2027",
           "url": "#",
           "variant": "rect-filled",
-          "fontStyle": "craze",
-          "size": 16,
+          "fontStyle": "chunko",
+          "size": 18,
           "icon": "none",
           "download": "",
           "align": "center",
           "newTab": false,
           "id": "ButtonBlock-9836c5c5-6a99-4cd5-8050-48d92d77cc1a",
-          "textColor": "#f6efe5"
+          "textColor": "#f6efe5",
+          "tracking": "widest"
         }
       },
       {
@@ -675,7 +676,7 @@
                 "eventDate": "20270918",
                 "eventLocation": "The Rocks, Sydney NSW, Australia",
                 "eventDetails": "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
-                "primaryBgColor": "#c97b7b"
+                "primaryBgColor": "#b3392d"
               }
             }
           ],

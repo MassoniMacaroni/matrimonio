@@ -23,6 +23,7 @@ export type ButtonBlockProps = {
     | "craze"
     | "chunko";
   size?: number | string;
+  tracking?: "tight" | "normal" | "wide" | "widest";
   textColor?: string;
   backgroundColor?: string;
 };
@@ -32,11 +33,33 @@ const fontStyleClasses: Record<string, string> = {
   serif: "font-serif",
   script: "font-script text-base sm:text-lg",
   retro: "font-display font-extrabold",
-  harmera: "font-harmera tracking-wide uppercase",
-  primate: "font-primate tracking-wider uppercase",
-  pillar: "font-pillar tracking-wide uppercase",
-  craze: "font-craze tracking-wider uppercase",
-  chunko: "font-chunko tracking-normal",
+  harmera: "font-harmera uppercase",
+  primate: "font-primate uppercase",
+  pillar: "font-pillar uppercase",
+  craze: "font-craze uppercase",
+  chunko: "font-chunko",
+};
+
+const legacyFontTrackingClasses: Record<string, string> = {
+  harmera: "tracking-wide",
+  primate: "tracking-wider",
+  pillar: "tracking-wide",
+  craze: "tracking-wider",
+  chunko: "tracking-normal",
+};
+
+const trackingClasses: Record<NonNullable<ButtonBlockProps["tracking"]>, string> = {
+  tight: "tracking-tight",
+  normal: "tracking-normal",
+  wide: "tracking-wide",
+  widest: "tracking-[0.2em]",
+};
+
+const trackingLetterSpacing: Record<NonNullable<ButtonBlockProps["tracking"]>, string> = {
+  tight: "-0.025em",
+  normal: "0em",
+  wide: "0.025em",
+  widest: "0.2em",
 };
 
 const alignClasses = {
@@ -55,6 +78,7 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
   newTab = false,
   fontStyle = "sans",
   size,
+  tracking,
   textColor,
   backgroundColor,
 }) => {
@@ -117,6 +141,10 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
   const hasCustomBg = typeof backgroundColor === "string" && backgroundColor.trim().length > 0;
   const hasVisibleCustomBg =
     hasCustomBg && resolveColor(backgroundColor, "transparent") !== "transparent";
+  const resolvedTrackingKey =
+    tracking && Object.prototype.hasOwnProperty.call(trackingClasses, tracking)
+      ? tracking
+      : undefined;
 
   const getStyleClass = () => {
     switch (variant) {
@@ -125,7 +153,9 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
           hasCustomBg ? "hover:brightness-90" : "bg-[#b3392d] hover:bg-[#982f25]"
         } ${
           hasCustomText ? "" : "text-white"
-        } font-medium tracking-wide px-5 py-2.5 rounded-none text-xs sm:text-sm transition-all shadow-xs hover:shadow-md hover:-translate-y-px active:translate-y-0 cursor-pointer`;
+        } font-medium ${
+          resolvedTrackingKey ? "" : "tracking-wide "
+        }px-5 py-2.5 rounded-none text-xs sm:text-sm transition-all shadow-xs hover:shadow-md hover:-translate-y-px active:translate-y-0 cursor-pointer`;
       case "pill-outline":
         return `inline-flex items-center justify-center border ${
           hasCustomText ? "" : "border-[#b3392d] text-[#b3392d]"
@@ -154,8 +184,15 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
     ...(size !== undefined && size !== ""
       ? { fontSize: getResponsiveFontSize(resolveFontSizePx(size, 14)) }
       : {}),
+    ...(resolvedTrackingKey
+      ? { letterSpacing: trackingLetterSpacing[resolvedTrackingKey] }
+      : {}),
     ...getButtonColorVars({ textColor, backgroundColor, variant }),
   };
+
+  const trackingClass = resolvedTrackingKey
+    ? trackingClasses[resolvedTrackingKey]
+    : legacyFontTrackingClasses[fontStyle] || "";
 
   return (
     <div className={`flex w-full ${alignClasses[align] || "justify-center"} my-2`}>
@@ -165,7 +202,7 @@ export const ButtonBlock: React.FC<ButtonBlockProps> = ({
         rel={newTab ? "noopener noreferrer" : undefined}
         download={download}
         style={buttonStyle}
-        className={`${getStyleClass()} ${fontStyleClasses[fontStyle] || ""}`}
+        className={`${getStyleClass()} ${fontStyleClasses[fontStyle] || ""} ${trackingClass}`.trim()}
       >
         {renderIcon()}
         <span>{label}</span>
