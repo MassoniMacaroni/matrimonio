@@ -270,7 +270,7 @@
           "id": "hero-container",
           "variant": "standard",
           "maxWidth": "full",
-          "paddingY": "xl",
+          "paddingY": "lg",
           "align": "center",
           "showDivider": false,
           "animate": true
@@ -299,7 +299,7 @@
                       "withSparkles": false,
                       "marginBottom": "none",
                       "wrap": true,
-                      "offsetX": -4
+                      "offsetX": -42
                     }
                   },
                   {
@@ -311,7 +311,7 @@
                       "src": "/images/khheart.png",
                       "alt": "Wedding decoration",
                       "frameStyle": "none",
-                      "size": "sm",
+                      "size": "md",
                       "aspectRatio": "auto",
                       "caption": "",
                       "rotation": "0",
@@ -325,8 +325,8 @@
                       "zIndex": "normal",
                       "linkUrl": "",
                       "newTab": false,
-                      "paddingLeft": -34,
-                      "paddingRight": 0,
+                      "paddingLeft": -60,
+                      "paddingRight": -30,
                       "borderStyle": "thin-white",
                       "shadowStyle": "soft"
                     }
@@ -340,13 +340,13 @@
                       "fontStyle": "pillar",
                       "size": 220,
                       "color": "primary",
-                      "align": 50,
+                      "align": 49,
                       "uppercase": true,
                       "tracking": "wide",
                       "withSparkles": false,
                       "marginBottom": "none",
                       "wrap": true,
-                      "offsetX": -26
+                      "offsetX": 5
                     }
                   }
                 ],
@@ -376,7 +376,36 @@
           "id": "ContainerBlock-1b40ab74-5ee7-404c-88b3-69eae0ca52ea",
           "variant": "standard",
           "maxWidth": "full",
-          "paddingY": "xl",
+          "paddingY": "md",
+          "align": "center",
+          "showDivider": false,
+          "animate": true
+        }
+      },
+      {
+        "type": "ContainerBlock",
+        "props": {
+          "content": [
+            {
+              "type": "TextBlock",
+              "props": {
+                "id": "TextBlock-6d929902-71fa-496b-8cf2-641af17b156e",
+                "content": "",
+                "fontStyle": "serif",
+                "size": 12,
+                "color": "body",
+                "align": "center",
+                "uppercase": false,
+                "tracking": "normal",
+                "maxWidth": "sm",
+                "marginBottom": "none"
+              }
+            }
+          ],
+          "id": "ContainerBlock-223f687f-6d88-4e3f-b8d2-1f2cd71e449a",
+          "variant": "standard",
+          "maxWidth": "full",
+          "paddingY": "lg",
           "align": "center",
           "showDivider": false,
           "animate": true
@@ -519,10 +548,10 @@
           "id": "AnimatedImageBlock-71a30344-ba4d-4e0b-bfcb-f85efed94f68",
           "imageType": "url",
           "illustration": "cherries",
-          "src": "/images/sushi.png",
+          "src": "/images/vinosketch.png",
           "alt": "Wedding decoration",
           "frameStyle": "none",
-          "size": "sm",
+          "size": "xs",
           "aspectRatio": "auto",
           "caption": "",
           "rotation": "0",
@@ -536,7 +565,7 @@
           "zIndex": "normal",
           "linkUrl": "",
           "newTab": false,
-          "paddingLeft": -19,
+          "paddingLeft": -38,
           "paddingRight": 0,
           "borderStyle": "thin-white",
           "shadowStyle": "flat"
@@ -629,7 +658,7 @@
           "id": "ContainerBlock-2adf0e78-c3aa-40ff-96c6-97518fa23088",
           "variant": "standard",
           "maxWidth": "full",
-          "paddingY": "md",
+          "paddingY": "xl",
           "align": "center",
           "showDivider": false,
           "animate": true
@@ -645,10 +674,10 @@
                 "id": "AnimatedImageBlock-935e7f98-a53f-4f29-a0b0-ebf9ae9e68d9",
                 "imageType": "url",
                 "illustration": "cherries",
-                "src": "/images/vinosketch.png",
+                "src": "/images/sushi.png",
                 "alt": "Wedding decoration",
                 "frameStyle": "none",
-                "size": "xs",
+                "size": "sm",
                 "aspectRatio": "auto",
                 "caption": "",
                 "rotation": "0",
@@ -694,11 +723,32 @@
         "props": {
           "content": [
             {
-              "type": "CountdownTimerBlock",
+              "type": "AnimatedImageBlock",
               "props": {
-                "id": "countdown-timer",
-                "targetDate": "2027-09-18T15:00:00",
-                "showFlourish": false
+                "id": "AnimatedImageBlock-8018d2a8-0e48-4fa7-b442-80a8b5fda2b3",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/Asset 1.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "md",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "8",
+                "animation": "float-sway",
+                "speed": "slow",
+                "delay": "0",
+                "hoverEffect": "lift",
+                "placement": "inline",
+                "align": "center",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": -60,
+                "paddingRight": -60,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat"
               }
             }
           ],
