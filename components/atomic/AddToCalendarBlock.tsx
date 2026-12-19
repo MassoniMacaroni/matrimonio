@@ -74,7 +74,6 @@ export const AddToCalendarBlock: React.FC<AddToCalendarBlockProps> = ({
 
       <a
         href={icsDownloadUrl}
-        download="jules-and-jon-save-the-date.ics"
         style={secondaryButtonStyle}
         className={`inline-flex items-center justify-center gap-2 border ${
           hasCustomSecondaryText ? "" : "border-[#b3392d] text-[#b3392d]"

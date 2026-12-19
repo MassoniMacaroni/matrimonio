@@ -28,6 +28,50 @@ export function getNextCalendarDay(yyyymmdd: string): string {
 }
 
 /**
+ * Escapes special characters in RFC 5545 iCalendar text properties.
+ */
+function escapeIcsText(value: string): string {
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/\r?\n/g, "\\n")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,");
+}
+
+/**
+ * Builds an RFC 5545 compliant iCalendar (.ics) payload for an all-day event.
+ */
+export function buildIcsContent({
+  eventName,
+  eventDate,
+  eventLocation,
+  eventDetails,
+}: CalendarEventInput): string {
+  const endDate = getNextCalendarDay(eventDate);
+  const uidSlug = eventName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "event";
+  const dtstamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Jules & Jon//Save the Date//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:${uidSlug}-${eventDate}@julesnjon.com`,
+    `DTSTAMP:${dtstamp}`,
+    `SUMMARY:${escapeIcsText(eventName)}`,
+    `DESCRIPTION:${escapeIcsText(eventDetails)}`,
+    `LOCATION:${escapeIcsText(eventLocation)}`,
+    `DTSTART;VALUE=DATE:${eventDate}`,
+    `DTEND;VALUE=DATE:${endDate}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+}
+
+/**
  * Builds Google Calendar and iCalendar (.ics) URLs for an all-day event.
  */
 export function buildCalendarLinks({
@@ -45,21 +89,13 @@ export function buildCalendarLinks({
     eventDetails
   )}&location=${encodeURIComponent(eventLocation)}`;
 
-  const icsData = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Jules & Jon//Save the Date//EN",
-    "BEGIN:VEVENT",
-    `SUMMARY:${eventName}`,
-    `DESCRIPTION:${eventDetails}`,
-    `LOCATION:${eventLocation}`,
-    `DTSTART;VALUE=DATE:${eventDate}`,
-    `DTEND;VALUE=DATE:${endDate}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
-
-  const icsDownloadUrl = `data:text/calendar;charset=utf8,${encodeURIComponent(icsData)}`;
+  const params = new URLSearchParams({
+    name: eventName,
+    date: eventDate,
+    location: eventLocation,
+    details: eventDetails,
+  });
+  const icsDownloadUrl = `/api/calendar.ics?${params.toString()}`;
 
   return { googleCalendarUrl, icsDownloadUrl };
 }

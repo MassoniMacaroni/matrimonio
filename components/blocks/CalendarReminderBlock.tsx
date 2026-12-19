@@ -107,7 +107,6 @@ export const CalendarReminderBlock: React.FC<CalendarReminderBlockProps> = ({
 
           <a
             href={icsDownloadUrl}
-            download="jules-and-jon-save-the-date.ics"
             style={secondaryButtonStyle}
             className={`inline-flex items-center justify-center gap-2 border ${
               buttonBgColor ? "" : "border-[#b3392d] text-[#b3392d] hover:bg-[#b3392d]/10"
