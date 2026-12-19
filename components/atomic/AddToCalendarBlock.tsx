@@ -16,10 +16,10 @@ export type AddToCalendarBlockProps = {
 };
 
 export const AddToCalendarBlock: React.FC<AddToCalendarBlockProps> = ({
-  eventName = "Jules & Jon Wedding",
+  eventName = "Julia & Jonathan Wedding",
   eventDate = "20270918",
   eventLocation = "The Rocks, Sydney NSW, Australia",
-  eventDetails = "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
+  eventDetails = "Save the date for the wedding celebration of Julia & Jonathan! Formal invitation to follow.",
   primaryTextColor,
   primaryBgColor,
   secondaryTextColor,

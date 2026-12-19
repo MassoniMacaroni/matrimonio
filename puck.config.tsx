@@ -1252,10 +1252,10 @@ export const config: Config<Props, RootProps> = {
         }),
       },
       defaultProps: {
-        eventName: "Jules & Jon Wedding",
+        eventName: "Julia & Jonathan Wedding",
         eventDate: "20270918",
         eventLocation: "The Rocks, Sydney NSW, Australia",
-        eventDetails: "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
+        eventDetails: "Save the date for the wedding celebration of Julia & Jonathan! Formal invitation to follow.",
       },
       render: (props) => <AddToCalendarBlock {...props} />,
     },
@@ -1492,11 +1492,11 @@ export const config: Config<Props, RootProps> = {
       defaultProps: {
         title: "mark your calendar",
         subtitle: "save the date so you won't miss our big day!",
-        eventName: "Jules & Jon Wedding",
+        eventName: "Julia & Jonathan Wedding",
         eventDate: "20270918",
         eventLocation: "The Rocks, Sydney NSW, Australia",
         eventDetails:
-          "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
+          "Save the date for the wedding celebration of Julia & Jonathan! Formal invitation to follow.",
         showDivider: false,
       },
       render: (props) => <CalendarReminderBlock {...props} />,

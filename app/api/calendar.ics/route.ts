@@ -8,13 +8,13 @@ import { buildIcsContent } from "@/lib/calendar";
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
 
-  const eventName = searchParams.get("name") || "Jules & Jon Wedding";
+  const eventName = searchParams.get("name") || "Julia & Jonathan Wedding";
   const eventDate = searchParams.get("date") || "20270918";
   const eventLocation =
     searchParams.get("location") || "The Rocks, Sydney NSW, Australia";
   const eventDetails =
     searchParams.get("details") ||
-    "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.";
+    "Save the date for the wedding celebration of Julia & Jonathan! Formal invitation to follow.";
 
   const icsContent = buildIcsContent({
     eventName,
