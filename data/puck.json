@@ -2,7 +2,8 @@
   "/": {
     "root": {
       "props": {
-        "title": "Jules & Jon | Save The Date"
+        "title": "Jules & Jon | Save The Date",
+        "backgroundColor": "#f6efe5"
       }
     },
     "content": [
@@ -809,10 +810,10 @@
               "type": "AddToCalendarBlock",
               "props": {
                 "id": "calendar-buttons",
-                "eventName": "Jules & Jon Wedding",
+                "eventName": "Julia & Jonathan Wedding",
                 "eventDate": "20270918",
                 "eventLocation": "The Rocks, Sydney NSW, Australia",
-                "eventDetails": "Save the date for the wedding celebration of Jules & Jon! Formal invitation to follow.",
+                "eventDetails": "Save the date for the wedding celebration of Julia & Jonathan! Formal invitation to follow.",
                 "primaryBgColor": "#b3392d"
               }
             }

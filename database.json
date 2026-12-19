@@ -2,7 +2,8 @@
   "/": {
     "root": {
       "props": {
-        "title": "Jules & Jon | Save The Date"
+        "title": "Jules & Jon | Save The Date",
+        "backgroundColor": "#f6efe5"
       }
     },
     "content": [
