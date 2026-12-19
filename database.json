@@ -663,6 +663,37 @@
             {
               "type": "AnimatedImageBlock",
               "props": {
+                "id": "AnimatedImageBlock-c319c521-7523-472a-889d-e44a4a6cffe3",
+                "imageType": "url",
+                "illustration": "cherries",
+                "src": "/images/martini.png",
+                "alt": "Wedding decoration",
+                "frameStyle": "none",
+                "size": "sm",
+                "aspectRatio": "auto",
+                "caption": "",
+                "rotation": "-12",
+                "animation": "float-sway",
+                "speed": "normal",
+                "delay": "1",
+                "hoverEffect": "tilt",
+                "placement": "corner-bottom-left",
+                "align": "right",
+                "hideOnMobile": false,
+                "zIndex": "normal",
+                "linkUrl": "",
+                "newTab": false,
+                "paddingLeft": -31,
+                "paddingRight": -12,
+                "borderStyle": "thin-white",
+                "shadowStyle": "flat",
+                "offsetX": 6,
+                "offsetY": 19
+              }
+            },
+            {
+              "type": "AnimatedImageBlock",
+              "props": {
                 "id": "AnimatedImageBlock-935e7f98-a53f-4f29-a0b0-ebf9ae9e68d9",
                 "imageType": "url",
                 "illustration": "cherries",
@@ -704,39 +735,7 @@
       {
         "type": "ContainerBlock",
         "props": {
-          "content": [
-            {
-              "type": "AnimatedImageBlock",
-              "props": {
-                "id": "AnimatedImageBlock-c319c521-7523-472a-889d-e44a4a6cffe3",
-                "imageType": "url",
-                "illustration": "cherries",
-                "src": "/images/martini.png",
-                "alt": "Wedding decoration",
-                "frameStyle": "none",
-                "size": "sm",
-                "aspectRatio": "auto",
-                "caption": "",
-                "rotation": "-12",
-                "animation": "float-sway",
-                "speed": "normal",
-                "delay": "1",
-                "hoverEffect": "tilt",
-                "placement": "container-center-left",
-                "align": "right",
-                "hideOnMobile": false,
-                "zIndex": "normal",
-                "linkUrl": "",
-                "newTab": false,
-                "paddingLeft": -31,
-                "paddingRight": -12,
-                "borderStyle": "thin-white",
-                "shadowStyle": "flat",
-                "offsetX": 24,
-                "offsetY": -65
-              }
-            }
-          ],
+          "content": [],
           "id": "ContainerBlock-2adf0e78-c3aa-40ff-96c6-97518fa23088",
           "variant": "standard",
           "maxWidth": "full",
