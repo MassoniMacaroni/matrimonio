@@ -3,6 +3,7 @@ import { FontSizeField } from "./components/puck/FontSizeField";
 import { AlignmentField } from "./components/puck/AlignmentField";
 import { PaddingField } from "./components/puck/PaddingField";
 import { ColorPickerField } from "./components/puck/ColorPickerField";
+import { resolveColor } from "./lib/color";
 
 // Atomic Building Blocks
 import { ContainerBlock, ContainerBlockProps } from "./components/atomic/ContainerBlock";
@@ -43,6 +44,11 @@ import {
   StickerRibbonBlockProps,
   defaultStickers,
 } from "./components/blocks/StickerRibbonBlock";
+
+export type RootProps = {
+  title?: string;
+  backgroundColor?: string;
+};
 
 export type Props = {
   // Atomic Layout & Containers
@@ -156,7 +162,30 @@ const stickerShadowField = {
   ],
 };
 
-export const config: Config<Props> = {
+export const config: Config<Props, RootProps> = {
+  root: {
+    fields: {
+      title: { type: "text", label: "Page Title" },
+      backgroundColor: colorField("Page Background Color", {
+        defaultColor: "#f6efe5",
+      }),
+    },
+    defaultProps: {
+      title: "Jules & Jon | Save the Date",
+      backgroundColor: "#f6efe5",
+    },
+    render: ({ children, backgroundColor }) => {
+      const resolvedBg = resolveColor(backgroundColor, "#f6efe5");
+      return (
+        <div
+          className="min-h-screen w-full flex flex-col justify-between"
+          style={{ backgroundColor: resolvedBg }}
+        >
+          {children}
+        </div>
+      );
+    },
+  },
   categories: {
     layout: {
       title: "Atomic Layout & Containers",

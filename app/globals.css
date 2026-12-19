@@ -73,10 +73,6 @@ body {
   color: #4a2824;
   font-family: var(--font-sans);
   min-height: 100vh;
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45), transparent 70%),
-    radial-gradient(circle at 20% 40%, rgba(180, 140, 100, 0.05), transparent 40%),
-    radial-gradient(circle at 80% 70%, rgba(180, 140, 100, 0.05), transparent 40%);
 }
 
 .font-display {

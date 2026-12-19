@@ -687,8 +687,8 @@
                 "paddingRight": -12,
                 "borderStyle": "thin-white",
                 "shadowStyle": "flat",
-                "offsetY": -19,
-                "offsetX": -46
+                "offsetY": -16,
+                "offsetX": -10
               }
             }
           ],
